@@ -1,0 +1,289 @@
+import json, os, re
+OUT = '/mnt/project-files/homepage-site/'
+SITE = 'https://xn--vj1b521ahjcg6b85o.com'   # 스카이어닝.com
+TEL = '1668-3034'
+
+base = open('/home/user/build/base.css').read()
+extra = """
+/* sub pages */
+header.solid{position:sticky;top:0;background:var(--navy);border-bottom:0}
+.sub-hero{position:relative;color:#fff;background:var(--navy);overflow:hidden;padding:clamp(80px,12vw,160px) 0 clamp(48px,7vw,88px)}
+.sub-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.sub-hero .wrap{position:relative}
+.sub-hero .en{color:#9fcbff}
+.sub-hero h1{font-size:clamp(34px,5.4vw,68px);line-height:1.08;margin:0 0 16px;font-weight:800;letter-spacing:-.03em}
+.sub-hero p{max-width:52ch;margin:0;font-size:18px;color:#dbe4f5}
+.crumb{font-size:14px;color:#9fb0d0;margin-bottom:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.two img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:48px;border-top:2px solid var(--navy)}
+.feats div{padding:28px 24px 28px 0;border-bottom:1px solid var(--line)}
+.feats b{display:block;font-size:21px;margin-bottom:6px}
+.feats span{color:var(--mute)}
+@media(max-width:820px){.feats{grid-template-columns:1fr}}
+.uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.uses div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:24px}
+.uses b{display:block;font-size:19px;color:var(--navy)}
+.uses span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.uses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.faq{margin-top:40px;border-top:2px solid var(--navy)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:22px 0;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--sky)}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:0 0 22px;color:var(--mute);max-width:70ch}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.gal figure{margin:0}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.gal figcaption{margin-top:10px}
+.gal figcaption b{display:block;font-size:18px}
+.gal figcaption span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.gal{grid-template-columns:1fr}}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:17px}
+.btn.n{background:var(--navy);color:#fff}.btn.l{border:1.5px solid var(--navy);color:var(--navy)}
+.btn.w{background:#fff;color:var(--navy)}
+.mnav{display:none}
+@media(max-width:860px){.mnav{display:flex;gap:18px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--navy2);color:#fff;font-size:15px;font-weight:600}.mnav a{flex:none}}
+"""
+css = (base + extra).replace('.note{', '.note-x{')
+open(OUT + 'style.css', 'w').write(css)
+
+NAV = [('about.html', '회사소개'), ('skyawning.html', '스카이어닝'), ('pergola.html', '시스템 파고라'),
+       ('projects.html', '시공실적'), ('contact.html', '상담문의')]
+LOGO = '''<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#fff"/><path d="M8 17 L20 9 L32 17" fill="none" stroke="#3a9bff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 20h18M11 25h18M11 30h18" stroke="#0a1a3f" stroke-width="2.6" stroke-linecap="round"/></svg>'''
+
+ORG = {
+  "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness",
+  "name": "스페이스D", "alternateName": ["스페이스D 스카이어닝", "Space D"],
+  "url": SITE + "/", "telephone": "+82-1668-3034", "image": SITE + "/img/hero.jpg",
+  "description": "자동 개폐형 스카이어닝·시스템 파고라 전문 시공. 2026년 현재 시공 현장 2,000곳 돌파, 17년 시공 경험.",
+  "areaServed": "KR", "knowsAbout": ["스카이어닝", "어닝", "시스템 파고라", "전동 어닝", "테라스 어닝"]
+}
+
+def header(solid, cur):
+    links = ''.join(f'<a href="{h}"{" aria-current=page" if h==cur else ""}>{t}</a>' for h, t in NAV)
+    return f'''<header class="{'solid' if solid else ''}">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="스페이스D 홈">{LOGO}스페이스D</a>
+    <nav>{links}</nav>
+    <a class="call" href="tel:16683034">{TEL}</a>
+  </div>
+</header>
+<div class="mnav">{links}</div>'''
+
+FOOT = f'''<section class="contact">
+  <img src="img/h3.jpg" alt="">
+  <div class="wrap">
+    <div>
+      <p class="en" style="color:#9fcbff">Contact</p>
+      <h2>우리 공간에도 될까?<br>전화 한 통이면 됩니다</h2>
+      <p class="lead">방문 실측과 상담을 해 드려요. 최종 금액은 실측·상담 후 견적서로 안내합니다.</p>
+    </div>
+    <div>
+      <a class="tel" href="tel:16683034">{TEL}</a>
+      <small>스카이어닝 · 시스템 파고라 상담 / A/S 유지보수 상담</small>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div><b>스페이스D</b> · 스카이어닝 · 시스템 파고라 전문 시공<br>대표전화 {TEL}</div>
+    <div>© 2026 스페이스D. All rights reserved.</div>
+  </div>
+</footer>'''
+
+def page(fn, title, desc, body, solid=True, script='', ld=None, img='img/hero.jpg'):
+    url = SITE + '/' + ('' if fn == 'index.html' else fn)
+    lds = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
+    html = f'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="스페이스D 스카이어닝">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/{img}">
+<meta property="og:locale" content="ko_KR">
+<meta name="google-site-verification" content="3prwVKH3E7erUJhSweCbIeTpUGO6SpaGD5h8LY3_s5A">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+{lds}
+</head>
+<body>
+{header(solid, fn)}
+<main>
+{body}
+</main>
+{FOOT}
+{script}
+</body>
+</html>
+'''
+    open(OUT + fn, 'w').write(html)
+
+def sub(en, h1, p, img, crumb):
+    return f'''<section class="sub-hero"><img src="{img}" alt=""><div class="wrap">
+<div class="crumb"><a href="index.html">홈</a> › {crumb}</div>
+<p class="en">{en}</p><h1>{h1}</h1><p>{p}</p></div></section>'''
+
+# ---------- index ----------
+s = open('/mnt/project-files/homepage-sample/index.html').read()
+hero = re.search(r'(<section class="hero".*?</section>)', s, re.S).group(1)
+hero = hero.replace('<h1>시공 이력이 증명하는 기업, 스페이스D</h1>', '<h1>시공 이력이 증명하는 기업, 스페이스D</h1>')
+hero = hero.replace('<p>2,000곳이 넘는 현장', '<p>자동 개폐형 스카이어닝 전문 시공. 2,000곳이 넘는 현장').replace('리조트와 대형 여객선까지 맡겨 온 스카이어닝 전문 기업입니다.', '리조트와 대형 여객선까지 맡겨 온 기업입니다.')
+mid = re.search(r'(<section class="nums".*?)<section class="contact"', s, re.S).group(1)
+mid = mid.replace('href="#projects"', 'href="projects.html"')
+mid = mid.replace('<a class="panel big" href="projects.html">', '<a class="panel big" href="skyawning.html">')
+mid = mid.replace('<a class="panel" href="projects.html"><img src="img/nh_front.jpg"', '<a class="panel" href="pergola.html"><img src="img/nh_front.jpg"')
+mid = mid.replace('<h2>사업영역</h2>', '<h2>사업영역</h2>')
+script = re.search(r'(<script>.*?</script>)', s, re.S).group(1)
+body = f'<div style="position:relative">{header(False,"index.html").replace("<div class=\"mnav\">","<div class=\"mnav\" style=\"display:none\">")}{hero}</div>' + mid
+# index builds its own transparent header inside hero wrapper
+page_html_body = body
+def page_index():
+    url = SITE + '/'
+    title = '스카이어닝 전문 시공 스페이스D | 자동 개폐형 스카이어닝·시스템 파고라'
+    desc = '스카이어닝 전문 시공 기업 스페이스D. 2026년 현재 시공 현장 2,000곳 돌파, 17년 경험. 리조트·대형 여객선까지 시공한 자동 개폐형 스카이어닝, 방문 실측 상담 1668-3034.'
+    page('index.html', title, desc, '', solid=False, script=script, ld=[ORG])
+    h = open(OUT + 'index.html').read()
+    # replace default header + empty main with hero version
+    h = re.sub(r'<header class="">.*?<main>\s*</main>', lambda m: page_html_body, h, flags=re.S)
+    open(OUT + 'index.html', 'w').write(h)
+page_index()
+
+# ---------- skyawning ----------
+faq = [
+ ('스카이어닝은 어떤 제품인가요?', '지붕 부분을 리모컨으로 열고 닫을 수 있는 자동 개폐형 차양 시스템입니다. 맑은 날엔 열어서 하늘과 바람을, 비 오는 날엔 닫아서 공간을 그대로 쓸 수 있습니다.'),
+ ('어떤 곳에 설치할 수 있나요?', '카페·식당 테라스, 주택 마당과 옥상, 리조트·호텔, 공공시설, 선박 갑판까지 다양한 현장에 시공했습니다. 현장마다 구조가 달라 방문 실측 후 맞춤으로 제안해 드립니다.'),
+ ('가격은 어떻게 되나요?', '크기와 현장 조건에 따라 달라집니다. 방문 실측과 상담 후 견적서로 정확하게 안내해 드립니다. 대표전화 1668-3034로 문의해 주세요.'),
+ ('시공 후 A/S는 되나요?', '시공 후에도 A/S와 유지보수 상담을 대표전화 1668-3034에서 받습니다.'),
+ ('큰 현장도 가능한가요?', '네. 남해 리조트 대형 테라스, 울릉크루즈 대형 여객선 갑판처럼 규모가 큰 현장도 시공한 경험이 있습니다.'),
+]
+faq_html = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)
+faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+  {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+body = sub('Sky Awning', '스카이어닝', '리모컨 하나로 지붕을 열고 닫는 자동 개폐형 차양 시스템. 맑은 날엔 하늘을, 비 오는 날엔 공간을 지킵니다.', 'img/nh_sea.jpg', '스카이어닝') + f'''
+<section><div class="wrap two">
+  <div><p class="en">Why Sky Awning</p><h2>열면 테라스, 닫으면 실내처럼</h2>
+  <p class="lead">스카이어닝은 날씨에 따라 지붕을 열고 닫아 야외 공간을 1년 내내 쓸 수 있게 해 줍니다. 스페이스D는 2,000곳이 넘는 현장 경험으로 공간에 꼭 맞는 스카이어닝을 설계하고 시공합니다.</p>
+  <div class="cta-row"><a class="btn n" href="tel:16683034">전화 상담 {TEL}</a><a class="btn l" href="projects.html">시공실적 보기</a></div></div>
+  <img src="img/nh_in.jpg" alt="넓은 테라스를 덮은 스카이어닝 지붕 내부 모습">
+</div>
+<div class="wrap"><div class="feats">
+  <div><b>자동 개폐</b><span>리모컨으로 지붕을 열고 닫습니다</span></div>
+  <div><b>비·햇빛 차단</b><span>비 오는 날도, 한여름 햇볕 아래서도 편안하게</span></div>
+  <div><b>현장 맞춤 설계</b><span>방문 실측 후 공간 크기와 구조에 맞춰 제작</span></div>
+</div></div></section>
+<section style="background:var(--soft)"><div class="wrap">
+  <p class="en">Where</p><h2>이런 공간에 시공합니다</h2>
+  <div class="uses">
+    <div><b>카페·식당 테라스</b><span>날씨와 상관없이 테라스 좌석 운영</span></div>
+    <div><b>주택 마당·옥상</b><span>우리 집 야외 거실</span></div>
+    <div><b>리조트·호텔</b><span>대형 테라스와 산책로</span></div>
+    <div><b>선박·공공시설</b><span>대형 현장도 맡길 수 있는 경험</span></div>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <p class="en">FAQ</p><h2>스카이어닝 자주 묻는 질문</h2>
+  <div class="faq">{faq_html}</div>
+</div></section>'''
+page('skyawning.html', '스카이어닝 | 자동 개폐형 지붕 시공 - 스페이스D',
+     '스카이어닝은 리모컨으로 지붕을 열고 닫는 자동 개폐형 차양 시스템입니다. 카페 테라스·주택·리조트·선박까지 시공 현장 2,000곳, 스페이스D 1668-3034.',
+     body, ld=[faq_ld], img='img/nh_sea.jpg')
+
+# ---------- pergola ----------
+body = sub('System Pergola', '시스템 파고라', '기둥과 지붕을 갖춘 독립형 야외 구조물. 마당과 정원, 리조트에 머물고 싶은 쉼터를 만듭니다.', 'img/nh_front.jpg', '시스템 파고라') + f'''
+<section><div class="wrap two">
+  <div><p class="en">System Pergola</p><h2>공간 위에 새로 세우는 쉼터</h2>
+  <p class="lead">벽에 기댈 곳이 없는 마당이나 넓은 야외 공간에는 시스템 파고라가 잘 맞습니다. 지붕에 스카이어닝을 더하면 열고 닫는 파고라가 됩니다. LED 조명도 선택할 수 있습니다.</p>
+  <div class="cta-row"><a class="btn n" href="tel:16683034">전화 상담 {TEL}</a><a class="btn l" href="skyawning.html">스카이어닝 보기</a></div></div>
+  <img src="img/hero.jpg" alt="남해 리조트 테라스의 파고라와 스카이어닝 지붕">
+</div>
+<div class="wrap"><div class="feats">
+  <div><b>독립형 구조</b><span>벽 없이도 세울 수 있는 구조물</span></div>
+  <div><b>스카이어닝 결합</b><span>지붕을 열고 닫는 파고라로</span></div>
+  <div><b>LED 선택</b><span>밤에도 분위기 있는 공간</span></div>
+</div></div></section>'''
+page('pergola.html', '시스템 파고라 시공 | 스카이어닝 결합 파고라 - 스페이스D',
+     '마당·정원·리조트에 세우는 독립형 시스템 파고라. 스카이어닝 지붕을 더해 열고 닫는 파고라로 시공합니다. 스페이스D 상담 1668-3034.',
+     body, img='img/nh_front.jpg')
+
+# ---------- projects ----------
+cases = [
+ ('ul_port', '울릉크루즈', '대형 여객선 상부 갑판 · 스카이어닝'),
+ ('ul_night', '울릉크루즈', '야간 라운지'),
+ ('ul_in', '울릉크루즈', '스카이어닝 지붕 아래 공간'),
+ ('ul_top', '울릉크루즈', '갑판 위에서 본 모습'),
+ ('nh_drone', '남해 쏠비치 리조트', '리조트 전경 · 2025'),
+ ('hero', '남해 쏠비치 리조트', '바다 전망 테라스 · 2025'),
+ ('nh_sea', '남해 쏠비치 리조트', '테라스 · 2025'),
+ ('nh_front', '남해 쏠비치 리조트', '파고라 + 스카이어닝 외관 · 2025'),
+ ('nh_in', '남해 쏠비치 리조트', '대형 테라스 내부 · 2025'),
+]
+gal = ''.join(f'<figure><img src="img/{i}.jpg" alt="{t} {d} 스카이어닝 시공사례" loading="lazy"><figcaption><b>{t}</b><span>{d}</span></figcaption></figure>' for i, t, d in cases)
+body = sub('Projects', '시공실적', '2026년 현재 시공 현장 2,000곳 돌파. 대형 현장부터 우리 집 마당까지, 현장이 곧 스페이스D의 이력입니다.', 'img/nh_drone.jpg', '시공실적') + f'''
+<section><div class="wrap">
+  <p class="en">Featured</p><h2>대표 시공실적</h2>
+  <p class="lead">대형 여객선 갑판과 리조트 대형 테라스처럼 규모가 큰 현장도 맡겨 주셨습니다.</p>
+  <div class="gal">{gal}</div>
+</div></section>'''
+page('projects.html', '스카이어닝 시공사례 | 리조트·여객선 대형 현장 - 스페이스D',
+     '울릉크루즈 대형 여객선, 남해 쏠비치 리조트 등 스페이스D 스카이어닝 시공사례. 2026년 현재 시공 현장 2,000곳 돌파.',
+     body, img='img/ul_port.jpg')
+
+# ---------- about ----------
+body = sub('About Space D', '시공 이력이 증명하는 기업', '스페이스D는 17년 동안 스카이어닝과 시스템 파고라를 시공해 온 야외 공간 전문 기업입니다.', 'img/h2.jpg', '회사소개') + f'''
+<section><div class="wrap two">
+  <div><p class="en">Our Story</p><h2>한 곳 한 곳 쌓아 온 2,000곳</h2>
+  <p class="lead">스페이스D는 열고 닫는 지붕, 스카이어닝을 중심으로 카페 테라스부터 리조트, 대형 여객선까지 다양한 현장을 시공해 왔습니다. 현장을 직접 보고 실측하고, 공간에 맞는 답을 찾는 것이 저희 일하는 방식입니다.</p></div>
+  <img src="img/ul_night.jpg" alt="울릉크루즈 갑판 스카이어닝 야간 라운지">
+</div></section>
+<section class="nums"><img src="img/nh_in.jpg" alt=""><div class="wrap">
+  <div class="grid3" style="margin-top:0">
+    <div class="num"><b>2,000<small>곳+</small></b><span>2026년 현재 시공 현장 2,000곳 돌파</span></div>
+    <div class="num"><b>17<small>년</small></b><span>스카이어닝·시스템 파고라 시공 경력</span></div>
+    <div class="num"><b>1668<small>-3034</small></b><span>상담부터 A/S까지 대표번호 하나로</span></div>
+  </div>
+</div></section>'''
+page('about.html', '회사소개 | 스카이어닝 시공 17년 스페이스D',
+     '시공 이력이 증명하는 기업, 스페이스D. 17년 동안 스카이어닝·시스템 파고라를 시공했고 2026년 현재 시공 현장 2,000곳을 돌파했습니다.',
+     body, ld=[ORG], img='img/h2.jpg')
+
+# ---------- contact ----------
+body = sub('Customer Center', '상담문의', '방문 실측과 상담을 해 드려요. 전화나 문자로 편하게 문의해 주세요.', 'img/nh_sea.jpg', '상담문의') + f'''
+<section><div class="wrap two">
+  <div><p class="en">Call</p><h2>대표전화 {TEL}</h2>
+  <p class="lead">설치할 곳 사진과 대략적인 크기를 문자로 보내 주시면 더 빠르게 상담해 드립니다. 최종 금액은 실측·상담 후 견적서로 안내합니다.</p>
+  <div class="cta-row"><a class="btn n" href="tel:16683034">전화 걸기</a><a class="btn l" href="sms:16683034">문자 보내기</a></div></div>
+  <img src="img/hero.jpg" alt="바다 전망 테라스의 스카이어닝">
+</div></section>
+<section id="process" style="background:var(--soft)"><div class="wrap">
+  <p class="en">How We Work</p><h2>상담부터 A/S까지, 한 번에</h2>
+  <div class="steps">
+    <div class="step"><i>1</i><b>전화 상담</b><span>원하는 공간과 용도를 듣습니다</span></div>
+    <div class="step"><i>2</i><b>방문 실측</b><span>현장을 직접 보고 크기를 잽니다</span></div>
+    <div class="step"><i>3</i><b>맞춤 견적</b><span>실측 결과로 견적서를 드립니다</span></div>
+    <div class="step"><i>4</i><b>시공</b><span>전문 시공팀이 완성합니다</span></div>
+    <div class="step"><i>5</i><b>A/S 관리</b><span>시공 후에도 유지보수 상담</span></div>
+  </div>
+</div></section>'''
+page('contact.html', '스카이어닝 상담·견적 문의 1668-3034 - 스페이스D',
+     '스카이어닝·시스템 파고라 방문 실측과 상담 문의. 대표전화 1668-3034, 실측·상담 후 견적서로 안내합니다.',
+     body)
+
+# ---------- sitemap / robots ----------
+pages = ['', 'skyawning.html', 'pergola.html', 'projects.html', 'about.html', 'contact.html']
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
+     ''.join(f'  <url><loc>{SITE}/{p}</loc><lastmod>2026-12-15</lastmod></url>\n' for p in pages) + '</urlset>\n'
+open(OUT + 'sitemap.xml', 'w').write(sm)
+open(OUT + 'robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+print('ok')
