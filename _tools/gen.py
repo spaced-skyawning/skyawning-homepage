@@ -268,7 +268,7 @@ page('about.html', '회사소개 | 스카이어닝 시공 17년 스페이스D',
 # ---------- contact ----------
 import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from contact_block import block as _cblock
-body = sub('Customer Center', '상담문의', '방문 실측과 상담을 해 드려요. 양식·전화·카톡 중 편한 방법으로 문의해 주세요.', 'img/nh_sea.jpg', '상담문의') + '<section><div class="wrap">' + _cblock('img/measure.jpg?v=3', SITE + '/thanks.html', '[홈페이지 견적문의] skyawning-korea.com') + '</div></section>'
+body = sub('Customer Center', '상담문의', '방문 실측과 상담을 해 드려요. 양식·전화·카톡 중 편한 방법으로 문의해 주세요.', 'img/nh_sea.jpg', '상담문의') + '<section><div class="wrap">' + _cblock('img/measure.jpg?v=4', SITE + '/thanks.html', '[홈페이지 견적문의] skyawning-korea.com') + '</div></section>'
 page('contact.html', '스카이어닝 상담·견적 문의 1668-3034 - 스페이스D',
      '스카이어닝·시스템 파고라 방문 실측과 상담 문의. 대표전화 1668-3034, 실측·상담 후 견적서로 안내합니다.',
      body)
