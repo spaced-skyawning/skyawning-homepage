@@ -58,7 +58,7 @@ LOGO = '''<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="4
 ORG = {
   "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness",
   "name": "스페이스D", "alternateName": ["스페이스D 스카이어닝", "Space D"],
-  "url": SITE + "/", "telephone": "+82-1668-3034", "image": SITE + "/img/hero.jpg",
+  "url": SITE + "/", "telephone": "+82-1668-3034", "email": "spaced-rok@naver.com", "image": SITE + "/img/hero.jpg",
   "description": "자동 개폐형 스카이어닝·시스템 파고라 전문 시공. 2026년 현재 시공 현장 2,000곳 돌파, 17년 시공 경험.",
   "areaServed": "KR", "knowsAbout": ["스카이어닝", "어닝", "시스템 파고라", "전동 어닝", "테라스 어닝"]
 }
@@ -90,7 +90,7 @@ FOOT = f'''<section class="contact">
 </section>
 <footer>
   <div class="wrap">
-    <div><b>스페이스D</b> · 스카이어닝 · 시스템 파고라 전문 시공<br>대표전화 {TEL}</div>
+    <div><b>스페이스D</b> · 스카이어닝 · 시스템 파고라 전문 시공<br>대표전화 {TEL} · 메일 <a href="mailto:spaced-rok@naver.com" style="color:inherit">spaced-rok@naver.com</a></div>
     <div>© 2026 스페이스D. All rights reserved.</div>
   </div>
 </footer>'''
@@ -263,7 +263,8 @@ body = sub('Customer Center', '상담문의', '방문 실측과 상담을 해 �
 <section><div class="wrap two">
   <div><p class="en">Call</p><h2>대표전화 {TEL}</h2>
   <p class="lead">설치할 곳 사진과 대략적인 크기를 문자로 보내 주시면 더 빠르게 상담해 드립니다. 최종 금액은 실측·상담 후 견적서로 안내합니다.</p>
-  <div class="cta-row"><a class="btn n" href="tel:16683034">전화 걸기</a><a class="btn l" href="sms:16683034">문자 보내기</a></div></div>
+  <div class="cta-row"><a class="btn n" href="tel:16683034">전화 걸기</a><a class="btn l" href="sms:16683034">문자 보내기</a></div>
+  <p class="lead" style="margin-top:18px">메일 <a href="mailto:spaced-rok@naver.com">spaced-rok@naver.com</a></p></div>
   <img src="img/hero.jpg" alt="바다 전망 테라스의 스카이어닝">
 </div></section>
 <section id="process" style="background:var(--soft)"><div class="wrap">
