@@ -259,27 +259,18 @@ page('about.html', '회사소개 | 스카이어닝 시공 17년 스페이스D',
      body, ld=[ORG], img='img/h2.jpg')
 
 # ---------- contact ----------
-body = sub('Customer Center', '상담문의', '방문 실측과 상담을 해 드려요. 전화나 문자로 편하게 문의해 주세요.', 'img/nh_sea.jpg', '상담문의') + f'''
-<section><div class="wrap two">
-  <div><p class="en">Call</p><h2>대표전화 {TEL}</h2>
-  <p class="lead">설치할 곳 사진과 대략적인 크기를 문자로 보내 주시면 더 빠르게 상담해 드립니다. 최종 금액은 실측·상담 후 견적서로 안내합니다.</p>
-  <div class="cta-row"><a class="btn n" href="tel:16683034">전화 걸기</a><a class="btn l" href="sms:16683034">문자 보내기</a></div>
-  <p class="lead" style="margin-top:18px">메일 <a href="mailto:spaced-rok@naver.com">spaced-rok@naver.com</a></p></div>
-  <img src="img/hero.jpg" alt="바다 전망 테라스의 스카이어닝">
-</div></section>
-<section id="process" style="background:var(--soft)"><div class="wrap">
-  <p class="en">How We Work</p><h2>상담부터 A/S까지, 한 번에</h2>
-  <div class="steps">
-    <div class="step"><i>1</i><b>전화 상담</b><span>원하는 공간과 용도를 듣습니다</span></div>
-    <div class="step"><i>2</i><b>방문 실측</b><span>현장을 직접 보고 크기를 잽니다</span></div>
-    <div class="step"><i>3</i><b>맞춤 견적</b><span>실측 결과로 견적서를 드립니다</span></div>
-    <div class="step"><i>4</i><b>시공</b><span>전문 시공팀이 완성합니다</span></div>
-    <div class="step"><i>5</i><b>A/S 관리</b><span>시공 후에도 유지보수 상담</span></div>
-  </div>
-</div></section>'''
+import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from contact_block import block as _cblock
+body = sub('Customer Center', '상담문의', '방문 실측과 상담을 해 드려요. 양식·전화·카톡 중 편한 방법으로 문의해 주세요.', 'img/nh_sea.jpg', '상담문의') + '<section><div class="wrap">' + _cblock('img/measure.svg', SITE + '/thanks.html', '[홈페이지 견적문의] skyawning-korea.com') + '</div></section>'
 page('contact.html', '스카이어닝 상담·견적 문의 1668-3034 - 스페이스D',
      '스카이어닝·시스템 파고라 방문 실측과 상담 문의. 대표전화 1668-3034, 실측·상담 후 견적서로 안내합니다.',
      body)
+
+# ---------- thanks ----------
+page('thanks.html', '견적문의 접수 완료 | 스페이스D', '견적문의가 접수되었습니다.',
+     '<section style="padding:140px 0 120px;text-align:center"><div class="wrap"><h1 style="font-size:30px">견적문의가 접수되었습니다</h1><p style="margin:14px 0 28px">확인 후 빠르게 연락드리겠습니다. 급하시면 1668-3034로 전화 주세요.</p><a class="btn n" href="index.html">처음으로</a></div></section>')
+_t = open(OUT + 'thanks.html', encoding='utf-8').read().replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1)
+open(OUT + 'thanks.html', 'w', encoding='utf-8').write(_t)
 
 # ---------- sitemap / robots ----------
 pages = ['', 'skyawning.html', 'pergola.html', 'projects.html', 'about.html', 'contact.html']

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="800" height="560" fill="#f6f8fb"/>
+  <text x="40" y="44" font-size="26" font-weight="700" fill="#0b2a5b">간단 실측 요령 (줄자 하나면 OK)</text>
+  <!-- floor -->
+  <polygon points="170,400 630,400 720,500 80,500" fill="#e3e8ef" stroke="#b8c2cf"/>
+  <!-- wall -->
+  <rect x="170" y="110" width="460" height="290" fill="#d5dbe4" stroke="#9aa6b5"/>
+  <text x="400" y="380" font-size="16" fill="#6b7a90" text-anchor="middle">건물 벽</text>
+  <rect x="250" y="250" width="70" height="150" fill="#b8c2cf"/>
+  <rect x="440" y="240" width="120" height="80" fill="#c7e0f4" stroke="#9aa6b5"/>
+  <!-- awning (projects toward viewer) -->
+  <polygon points="170,180 630,180 720,280 80,280" fill="#0b2a5b" fill-opacity=".22" stroke="#0b2a5b" stroke-width="3" stroke-dasharray="9 6"/>
+  <text x="400" y="240" font-size="17" fill="#0b2a5b" text-anchor="middle" font-weight="700">스카이어닝 설치할 공간</text>
+  <!-- poles -->
+  <line x1="80" y1="280" x2="80" y2="500" stroke="#0b2a5b" stroke-width="4" stroke-dasharray="6 6"/>
+  <line x1="720" y1="280" x2="720" y2="500" stroke="#0b2a5b" stroke-width="4" stroke-dasharray="6 6"/>
+  <!-- ① width -->
+  <line x1="176" y1="160" x2="624" y2="160" stroke="#d9480f" stroke-width="3" marker-start="url(#a)" marker-end="url(#a)"/>
+  <rect x="330" y="128" width="140" height="30" rx="6" fill="#d9480f"/><text x="400" y="150" fill="#fff" font-size="17" text-anchor="middle" font-weight="700">① 가로(폭)</text>
+  <!-- ② projection -->
+  <line x1="642" y1="172" x2="730" y2="270" stroke="#d9480f" stroke-width="3" marker-start="url(#a)" marker-end="url(#a)"/>
+  <rect x="610" y="92" width="170" height="30" rx="6" fill="#d9480f"/><text x="695" y="114" fill="#fff" font-size="17" text-anchor="middle" font-weight="700">② 돌출(벽에서 앞쪽)</text>
+  <line x1="695" y1="122" x2="688" y2="210" stroke="#d9480f" stroke-width="1.5"/>
+  <!-- ③ height -->
+  <line x1="752" y1="286" x2="752" y2="494" stroke="#d9480f" stroke-width="3" marker-start="url(#a)" marker-end="url(#a)"/>
+  <rect x="596" y="374" width="146" height="30" rx="6" fill="#d9480f"/><text x="669" y="396" fill="#fff" font-size="17" text-anchor="middle" font-weight="700">③ 높이(바닥부터)</text>
+  <text x="400" y="530" font-size="15" fill="#33415c" text-anchor="middle">문·창문·기둥·배관 위치도 함께 알려 주세요</text>
+  <text x="400" y="552" font-size="13" fill="#6b7a90" text-anchor="middle">※ 대략적인 크기면 충분해요. 정확한 치수는 방문 실측 때 저희가 다시 잽니다.</text>
+</svg>
