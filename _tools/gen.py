@@ -1,9 +1,9 @@
 import json, os, re
-OUT = '/mnt/project-files/homepage-site/'
-SITE = 'https://xn--vj1b521ahjcg6b85o.com'   # 스카이어닝.com
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
+SITE = 'https://skyawning-korea.com'
 TEL = '1668-3034'
 
-base = open('/home/user/build/base.css').read()
+base = open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'base.css')).read()
 extra = """
 /* sub pages */
 header.solid{position:sticky;top:0;background:var(--navy);border-bottom:0}
@@ -136,7 +136,7 @@ def sub(en, h1, p, img, crumb):
 <p class="en">{en}</p><h1>{h1}</h1><p>{p}</p></div></section>'''
 
 # ---------- index ----------
-s = open('/mnt/project-files/homepage-sample/index.html').read()
+s = open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sample_index.html')).read()
 hero = re.search(r'(<section class="hero".*?</section>)', s, re.S).group(1)
 hero = hero.replace('<h1>시공 이력이 증명하는 기업, 스페이스D</h1>', '<h1>시공 이력이 증명하는 기업, 스페이스D</h1>')
 hero = hero.replace('<p>2,000곳이 넘는 현장', '<p>자동 개폐형 스카이어닝 전문 시공. 2,000곳이 넘는 현장').replace('리조트와 대형 여객선까지 맡겨 온 스카이어닝 전문 기업입니다.', '리조트와 대형 여객선까지 맡겨 온 기업입니다.')
