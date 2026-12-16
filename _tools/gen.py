@@ -220,7 +220,7 @@ page('pergola.html', '시스템 파고라 시공 | 스카이어닝 결합 파고
 # ---------- projects ----------
 cases = [
  ('ul_port', '울릉크루즈', '대형 여객선 상부 갑판 · 스카이어닝'),
- ('ul_night', '울릉크루즈', '야간 라운지'),
+ ('sd_night', '부산 송도 호텔', '야간 돔형 스카이어닝'),
  ('ul_in', '울릉크루즈', '스카이어닝 지붕 아래 공간'),
  ('ul_top', '울릉크루즈', '갑판 위에서 본 모습'),
  ('nh_drone', '남해 쏠비치 리조트', '리조트 전경 · 2025'),
@@ -245,7 +245,7 @@ body = sub('About Space D', '시공 이력이 증명하는 기업', '스페이�
 <section><div class="wrap two">
   <div><p class="en">Our Story</p><h2>한 곳 한 곳 쌓아 온 2,000곳</h2>
   <p class="lead">스페이스D는 열고 닫는 지붕, 스카이어닝을 중심으로 카페 테라스부터 리조트, 대형 여객선까지 다양한 현장을 시공해 왔습니다. 현장을 직접 보고 실측하고, 공간에 맞는 답을 찾는 것이 저희 일하는 방식입니다.</p></div>
-  <img src="img/ul_night.jpg" alt="울릉크루즈 갑판 스카이어닝 야간 라운지">
+  <img src="img/sd_night.jpg" alt="부산 송도 호텔 야간 돔형 스카이어닝">
 </div></section>
 <section class="nums"><img src="img/nh_in.jpg" alt=""><div class="wrap">
   <div class="grid3" style="margin-top:0">
