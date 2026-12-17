@@ -224,28 +224,62 @@ page('pergola.html', '시스템 파고라 시공 | 스카이어닝 결합 파고
      '마당·정원·리조트에 세우는 독립형 시스템 파고라. 스카이어닝 지붕을 더해 열고 닫는 파고라로 시공합니다. 스페이스D 상담 1668-3034.',
      body, img='img/nh_front.jpg')
 
-# ---------- projects ----------
-cases = [
- ('ul_port', '울릉크루즈', '대형 여객선 상부 갑판 · 스카이어닝'),
- ('sd_night', '부산 송도 호텔', '야간 돔형 스카이어닝'),
- ('ul_in', '울릉크루즈', '스카이어닝 지붕 아래 공간'),
- ('ul_top', '울릉크루즈', '갑판 위에서 본 모습'),
- ('nh_drone', '남해 쏠비치 리조트', '리조트 전경 · 2025'),
- ('hero', '남해 쏠비치 리조트', '바다 전망 테라스 · 2025'),
- ('nh_sea', '남해 쏠비치 리조트', '테라스 · 2025'),
- ('nh_front', '남해 쏠비치 리조트', '파고라 + 스카이어닝 외관 · 2025'),
- ('nh_in', '남해 쏠비치 리조트', '대형 테라스 내부 · 2025'),
-]
-gal = ''.join(f'<figure><img src="img/{i}.jpg" alt="{t} {d} 스카이어닝 시공사례" loading="lazy"><figcaption><b>{t}</b><span>{d}</span></figcaption></figure>' for i, t, d in cases)
-body = sub('Projects', '시공실적', '2026년 현재 시공 현장 2,000곳 돌파. 대형 현장부터 우리 집 마당까지, 현장이 곧 스페이스D의 이력입니다.', 'img/nh_drone.jpg', '시공실적') + f'''
+# ---------- projects (대표 시공사례, 현장별 상세 페이지) ----------
+import sys as _s0; _s0.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cases_data import CASES
+extra_css = """
+.tabs{display:flex;gap:8px;margin-top:36px;border-bottom:2px solid var(--navy)}
+.tabs button{font:inherit;font-weight:700;font-size:17px;padding:14px 22px;border:0;background:none;color:var(--mute);cursor:pointer;border-radius:4px 4px 0 0}
+.tabs button.on{background:var(--navy);color:#fff}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.cgrid[hidden]{display:none}
+.cgrid a{display:block}.cgrid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;transition:opacity .2s}.cgrid a:hover img{opacity:.85}
+.cgrid b{display:block;font-size:19px;margin-top:12px}.cgrid span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.cgrid{grid-template-columns:1fr}}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--navy);margin:8px 0 36px}
+.spec div{padding:18px 16px 18px 0;border-bottom:1px solid var(--line)}.spec small{display:block;color:var(--mute);font-size:14px}.spec b{font-size:18px}
+@media(max-width:700px){.spec{grid-template-columns:1fr}}
+.cphotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.cphotos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}.cphotos img:first-child{grid-column:1/-1;aspect-ratio:16/9}
+@media(max-width:600px){.cphotos{grid-template-columns:1fr}}
+"""
+open(OUT + 'style.css', 'a').write(extra_css)
+
+def card(c):
+    return f'<a href="case-{c["slug"]}.html"><img src="img/cases/{c["slug"]}/01.jpg" alt="{c["name"]} {c["type"]} 시공사례" loading="lazy"><b>{c["name"]}</b><span>{c["type"]}</span></a>'
+sky = ''.join(card(c) for c in CASES if c['tab'] == 'sky')
+per = ''.join(card(c) for c in CASES if c['tab'] == 'pergola') or '<p class="lead" style="grid-column:1/-1">파고라시스템 대표 현장을 곧 올립니다.</p>'
+body = sub('Projects', '시공실적', '2026년 현재 시공 현장 2,000곳 돌파. 그중 대표 현장을 골라 사진과 함께 소개합니다.', 'img/nh_drone.jpg', '시공실적') + f'''
 <section><div class="wrap">
-  <p class="en">Featured</p><h2>대표 시공실적</h2>
-  <p class="lead">대형 여객선 갑판과 리조트 대형 테라스처럼 규모가 큰 현장도 맡겨 주셨습니다.</p>
-  <div class="gal">{gal}</div>
+  <p class="en">Featured Projects</p><h2>대표 시공사례</h2>
+  <p class="lead">대형 여객선 갑판, 리조트 대형 테라스처럼 규모가 큰 현장도 맡겨 주셨습니다. 현장을 누르면 사진과 설명을 볼 수 있습니다.</p>
+  <div class="tabs" role="tablist"><button class="on" data-t="sky">스카이어닝</button><button data-t="pergola">파고라시스템</button></div>
+  <div class="cgrid" data-p="sky">{sky}</div>
+  <div class="cgrid" data-p="pergola" hidden>{per}</div>
 </div></section>'''
+tabjs = '<script>document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".cgrid").forEach(g=>g.hidden=g.dataset.p!==b.dataset.t)});</script>'
 page('projects.html', '스카이어닝 시공사례 | 리조트·여객선 대형 현장 - 스페이스D',
-     '울릉크루즈 대형 여객선, 남해 쏠비치 리조트 등 스페이스D 스카이어닝 시공사례. 2026년 현재 시공 현장 2,000곳 돌파.',
-     body, img='img/ul_port.jpg')
+     '울릉크루즈 대형 여객선, 남해 쏠비치 리조트, 강원랜드 야외 레스토랑 등 스페이스D 스카이어닝 대표 시공사례. 2026년 현재 시공 현장 2,000곳 돌파.',
+     body, script=tabjs, img='img/cases/ulleung-cruise/01.jpg')
+
+for c in CASES:
+    fn = f'case-{c["slug"]}.html'
+    photos = ''.join(f'<img src="img/cases/{c["slug"]}/{k:02d}.jpg" alt="{c["name"]} {c["type"]} 시공 사진 {k}" loading="{"eager" if k==1 else "lazy"}">' for k in range(1, c['n']+1))
+    spec = f'<div><small>제품</small><b>{c["type"]}</b></div><div><small>현장</small><b>{c["place"]}</b></div><div><small>크기</small><b>{c["size"] or "현장 맞춤"}</b></div>'
+    others = ''.join(card(o) for o in CASES if o['slug'] != c['slug'])[:0]
+    body = sub('Project', c['name'], c['type'] + ' 시공사례', f'img/cases/{c["slug"]}/01.jpg', '<a href="projects.html">시공실적</a> › ' + c['name']) + f'''
+<section><div class="wrap">
+  <div class="spec">{spec}</div>
+  <p class="lead">{c["desc"]}</p>
+  <div class="cphotos">{photos}</div>
+  <div class="cta-row"><a class="btn n" href="contact.html">우리 현장도 상담받기</a><a class="btn l" href="projects.html">다른 시공사례 보기</a></div>
+</div></section>'''
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "시공실적", "item": SITE + "/projects.html"},
+        {"@type": "ListItem", "position": 3, "name": c['name'], "item": SITE + "/" + fn}]}
+    page(fn, f'{c["name"]} {c["type"]} 시공사례 | 스카이어닝 스페이스D',
+         f'{c["name"]}({c["place"]}) {c["type"]} 시공사례. {c["desc"][:60]}', body, ld=[ld], img=f'img/cases/{c["slug"]}/01.jpg')
 
 # ---------- about ----------
 body = sub('About Space D', '시공 이력이 증명하는 기업', '스페이스D는 17년 동안 스카이어닝과 시스템 파고라를 시공해 온 야외 공간 전문 기업입니다.', 'img/h2.jpg', '회사소개') + f'''
@@ -280,9 +314,9 @@ _t = open(OUT + 'thanks.html', encoding='utf-8').read().replace('<head>', '<head
 open(OUT + 'thanks.html', 'w', encoding='utf-8').write(_t)
 
 # ---------- sitemap / robots ----------
-pages = ['', 'skyawning.html', 'pergola.html', 'projects.html', 'about.html', 'contact.html']
+pages = ['', 'skyawning.html', 'pergola.html', 'projects.html', 'about.html', 'contact.html'] + [f'case-{c["slug"]}.html' for c in CASES]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
-     ''.join(f'  <url><loc>{SITE}/{p}</loc><lastmod>2026-12-15</lastmod></url>\n' for p in pages) + '</urlset>\n'
+     ''.join(f'  <url><loc>{SITE}/{p}</loc><lastmod>2026-12-17</lastmod></url>\n' for p in pages) + '</urlset>\n'
 open(OUT + 'sitemap.xml', 'w').write(sm)
 open(OUT + 'robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 print('ok')
