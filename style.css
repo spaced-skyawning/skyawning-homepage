@@ -159,8 +159,12 @@ header.solid{position:sticky;top:0;background:var(--navy);border-bottom:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:17px}
 .btn.n{background:var(--navy);color:#fff}.btn.l{border:1.5px solid var(--navy);color:var(--navy)}
 .btn.w{background:#fff;color:var(--navy)}
-.mnav{display:none}
-@media(max-width:860px){.mnav{display:flex;gap:18px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--navy2);color:#fff;font-size:15px;font-weight:600}.mnav a{flex:none}}
+.mnav,.mbtn{display:none}
+@media(max-width:860px){header .call{display:none}.mbtn{display:flex;margin-left:auto;width:46px;height:46px;align-items:center;justify-content:center;background:rgba(0,0,0,.15);border:1px solid rgba(255,255,255,.6);border-radius:6px;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.mnav.open{display:flex;flex-direction:column;position:fixed;inset:0;z-index:100000;background:var(--navy);padding:84px max(6vw,20px) 24px;overflow:auto}
+.mnav a{color:#fff;font-size:21px;font-weight:700;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.15)}.mnav a[aria-current]{color:#9fcbff}
+.mnav .mclose{position:absolute;top:17px;right:max(5vw,16px);width:46px;height:46px;background:none;border:1px solid rgba(255,255,255,.6);border-radius:6px;color:#fff;font-size:24px;cursor:pointer}
+.mnav a.mtel{margin-top:28px;border:0;background:#fff;color:var(--navy);text-align:center;border-radius:6px;padding:15px}}
 
 .tabs{display:flex;gap:8px;margin-top:36px;border-bottom:2px solid var(--navy)}
 .tabs button{font:inherit;font-weight:700;font-size:17px;padding:14px 22px;border:0;background:none;color:var(--mute);cursor:pointer;border-radius:4px 4px 0 0}

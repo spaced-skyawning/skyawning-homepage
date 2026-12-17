@@ -45,8 +45,12 @@ header.solid{position:sticky;top:0;background:var(--navy);border-bottom:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:17px}
 .btn.n{background:var(--navy);color:#fff}.btn.l{border:1.5px solid var(--navy);color:var(--navy)}
 .btn.w{background:#fff;color:var(--navy)}
-.mnav{display:none}
-@media(max-width:860px){.mnav{display:flex;gap:18px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--navy2);color:#fff;font-size:15px;font-weight:600}.mnav a{flex:none}}
+.mnav,.mbtn{display:none}
+@media(max-width:860px){header .call{display:none}.mbtn{display:flex;margin-left:auto;width:46px;height:46px;align-items:center;justify-content:center;background:rgba(0,0,0,.15);border:1px solid rgba(255,255,255,.6);border-radius:6px;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.mnav.open{display:flex;flex-direction:column;position:fixed;inset:0;z-index:100000;background:var(--navy);padding:84px max(6vw,20px) 24px;overflow:auto}
+.mnav a{color:#fff;font-size:21px;font-weight:700;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.15)}.mnav a[aria-current]{color:#9fcbff}
+.mnav .mclose{position:absolute;top:17px;right:max(5vw,16px);width:46px;height:46px;background:none;border:1px solid rgba(255,255,255,.6);border-radius:6px;color:#fff;font-size:24px;cursor:pointer}
+.mnav a.mtel{margin-top:28px;border:0;background:#fff;color:var(--navy);text-align:center;border-radius:6px;padding:15px}}
 """
 css = (base + extra).replace('.note{', '.note-x{')
 open(OUT + 'style.css', 'w').write(css)
@@ -70,9 +74,10 @@ def header(solid, cur):
     <a class="logo" href="index.html" aria-label="스페이스D 홈">{LOGO}스페이스D</a>
     <nav>{links}</nav>
     <a class="call" href="tel:16683034">{TEL}</a>
+    <button class="mbtn" type="button" aria-label="메뉴 열기" onclick="document.getElementById('mnav').classList.add('open')">☰</button>
   </div>
 </header>
-<div class="mnav">{links}</div>'''
+<div class="mnav" id="mnav"><button class="mclose" type="button" aria-label="메뉴 닫기" onclick="this.parentNode.classList.remove('open')">✕</button>{links}<a class="mtel" href="tel:16683034">전화 상담 {TEL}</a></div>'''
 
 FOOT = f'''<section class="contact">
   <img src="img/h3.jpg" alt="">
@@ -153,7 +158,7 @@ mid = mid.replace('<a class="panel big" href="projects.html">', '<a class="panel
 mid = mid.replace('<a class="panel" href="projects.html"><img src="img/nh_front.jpg"', '<a class="panel" href="pergola.html"><img src="img/nh_front.jpg"')
 mid = mid.replace('<h2>사업영역</h2>', '<h2>사업영역</h2>')
 script = re.search(r'(<script>.*?</script>)', s, re.S).group(1)
-body = f'<div style="position:relative">{header(False,"index.html").replace("<div class=\"mnav\">","<div class=\"mnav\" style=\"display:none\">")}{hero}</div>' + mid
+body = f'<div style="position:relative">{header(False,"index.html")}{hero}</div>' + mid
 # index builds its own transparent header inside hero wrapper
 page_html_body = body
 def page_index():
