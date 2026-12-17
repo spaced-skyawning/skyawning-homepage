@@ -95,7 +95,7 @@ FOOT = f'''<section class="contact">
   </div>
 </footer>'''
 
-def page(fn, title, desc, body, solid=True, script='', ld=None, img='img/hero.jpg'):
+def page(fn, title, desc, body, solid=True, script='', ld=None, img='img/hero.jpg', cta=True):
     url = SITE + '/' + ('' if fn == 'index.html' else fn)
     lds = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     html = f'''<!DOCTYPE html>
@@ -123,7 +123,7 @@ def page(fn, title, desc, body, solid=True, script='', ld=None, img='img/hero.jp
 <main>
 {body}
 </main>
-{FOOT}
+{FOOT if cta else FOOT[FOOT.index('<footer>'):]}
 {script}
 <a href="http://pf.kakao.com/_CYgxmX/chat" target="_blank" rel="noopener" id="sd-kakao" aria-label="카카오톡 상담" style="position:fixed;right:18px;bottom:90px;z-index:99999;display:flex;align-items:center;gap:8px;background:#fee500;color:#191919;padding:12px 16px;border-radius:30px;box-shadow:0 4px 14px rgba(0,0,0,.25);font:700 15px/1 'Malgun Gothic',sans-serif;text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카톡 상담</a>
 <!-- Smartlog -->
@@ -283,24 +283,18 @@ for c in CASES:
          f'{c["name"]}({c["place"]}) {c["type"]} 시공사례. {c["desc"][:60]}', body, ld=[ld], img=f'img/cases/{c["slug"]}/01.jpg')
 
 # ---------- about ----------
-body = sub('About Space D', '시공 이력이 증명하는 기업', '스페이스D는 17년 동안 스카이어닝과 시스템 파고라를 시공해 온 야외 공간 전문 기업입니다.', 'img/h2.jpg', '회사소개') + f'''
+body = sub('About Space D', '시공 이력이 증명하는 기업', '스카이어닝 · 시스템 파고라 전문 시공', 'img/h2.jpg', '회사소개') + f'''
 <section><div class="wrap" style="max-width:860px">
   <p class="en">Our Story</p><h2>현장을 아는 회사, 스페이스D</h2>
-  <p class="lead" style="margin-bottom:16px">스페이스D는 스카이어닝과 시스템 파고라를 전문으로 시공하는 야외 공간 기업입니다. 작은 테라스부터 대형 현장까지 직접 시공해 왔습니다.</p>
+  <p class="lead" style="margin-bottom:16px">스페이스D는 스카이어닝과 시스템 파고라를 전문으로 시공하는 야외 공간 기업입니다. 17년 동안 작은 테라스부터 대형 현장까지 2,000곳이 넘는 현장을 직접 시공해 왔습니다.</p>
   <p class="lead" style="margin-bottom:16px">현장마다 바람, 하중, 배수, 건물 구조가 다릅니다. 직접 방문해 실측하고, 오랜 경험으로 쌓은 노하우로 그 공간에 맞게 설계합니다. 상담부터 시공, A/S까지 한 회사가 끝까지 책임집니다.</p>
   <p class="lead" style="margin-bottom:16px">국내 대기업에서도 규모가 큰 현장을 맡겨 주시는 이유는 하나입니다. 쌓아 온 시공 이력이 실력을 보여 주기 때문입니다.</p>
   <h2 style="font-size:24px;margin-top:40px">주요 시공 분야</h2>
   <p class="lead">호텔·리조트 · 골프장 · 관공서 · 학교 · 기업·공장 · 여객선 · 카페·레스토랑 · 주택</p>
-</div></section>
-<section class="nums"><img src="img/nh_in.jpg" alt=""><div class="wrap">
-  <div class="grid3" style="margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))">
-    <div class="num"><b>2,000<small>곳+</small></b><span>2026년 현재 시공 현장 2,000곳 돌파</span></div>
-    <div class="num"><b>17<small>년</small></b><span>스카이어닝·시스템 파고라 시공 경력</span></div>
-  </div>
 </div></section>'''
 page('about.html', '회사소개 | 스카이어닝 시공 17년 스페이스D',
      '시공 이력이 증명하는 기업, 스페이스D. 17년 동안 스카이어닝·시스템 파고라를 시공했고 2026년 현재 시공 현장 2,000곳을 돌파했습니다.',
-     body, ld=[ORG], img='img/h2.jpg')
+     body, ld=[ORG], img='img/h2.jpg', cta=False)
 
 # ---------- contact ----------
 import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
