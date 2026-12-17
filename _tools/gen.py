@@ -191,6 +191,41 @@ body = sub('Sky Awning', '스카이어닝', '리모컨 하나로 지붕을 열�
   <div><b>현장 맞춤 설계</b><span>방문 실측 후 공간 크기와 구조에 맞춰 제작</span></div>
 </div></div></section>
 <section style="background:var(--soft)"><div class="wrap">
+  <p class="en">Product Types</p><h2>현장에 맞춘 6가지 형태</h2>
+  <p class="lead">벽 구조, 공간 크기, 원하는 분위기에 따라 형태를 고릅니다. 모든 형태는 방문 실측 후 현장에 맞춰 제작합니다.</p>
+  <div class="types">
+    <div><img src="img/types/t1.jpg" alt="스카이어닝 기본형 구조도" loading="lazy"><b>기본형</b><span>벽면 쪽에서 앞쪽 기둥까지 지붕이 열고 닫히는 가장 기본적인 형태입니다. 카페·주택 테라스에 많이 씁니다.</span><em>길이 2~12m · 돌출 2~7m (7m 이상 대형 레일)</em></div>
+    <div><img src="img/types/t2.jpg" alt="스카이어닝 프라자형 직선양개 구조도" loading="lazy"><b>프라자형 (직선 양개)</b><span>가운데를 기준으로 양쪽으로 열리는 직선 지붕입니다. 넓은 마당과 리조트 가든에 잘 맞습니다.</span><em>길이 2~12m · 돌출 2~7m (7m 이상 대형 레일)</em></div>
+    <div><img src="img/types/t3.jpg" alt="스카이어닝 캔틸레버형 구조도" loading="lazy"><b>캔틸레버형</b><span>앞쪽 기둥 없이 위에서 잡아 주는 형태라 아래 공간이 탁 트입니다. 하역장·통로처럼 기둥이 걸리는 곳에 좋습니다.</span><em>길이 2~12m · 돌출 2~6m</em></div>
+    <div><img src="img/types/t4.jpg" alt="스카이어닝 아치형 구조도" loading="lazy"><b>아치형</b><span>지붕이 부드럽게 휘어진 형태로 빗물이 잘 흐르고 외관이 고급스럽습니다.</span><em>길이 2~12m · 대형 레일 적용</em></div>
+    <div><img src="img/types/t5.jpg" alt="스카이어닝 트윈형 아치양개 구조도" loading="lazy"><b>트윈형 (아치 양개)</b><span>아치 지붕 두 개가 가운데에서 양쪽으로 열립니다. 대형 레스토랑·리조트 현장에 씁니다.</span><em>길이 2~12m · 대형 레일 적용</em></div>
+    <div><img src="img/types/t6.jpg" alt="스카이어닝 돔형 구조도" loading="lazy"><b>돔형</b><span>둥근 돔 모양 지붕으로 호텔 옥상, 루프탑처럼 보이는 모습이 중요한 곳에 어울립니다.</span><em>길이 2~12m · 대형 레일 적용</em></div>
+  </div>
+  <p class="lead" style="margin-top:28px;font-size:15px">주요 구성: 가이드레일(일반·대형) · 기둥 · 연결대 · 메인바 · 중간바 · 물받이 · 브라켓. 모든 프레임은 알루미늄입니다.</p>
+</div></section>
+<section><div class="wrap">
+  <p class="en">Fabric</p><h2>스카이어닝 원단</h2>
+  <p class="lead">스카이어닝 지붕에는 프랑스 Serge Ferrari(세르지 페라리)의 6002 원단을 씁니다. 빛이 은은하게 들어오는 투광 원단과 햇빛을 막는 암막 원단 중에서 고를 수 있습니다.</p>
+  <div class="feats">
+    <div><b>완벽한 방수</b><span>비가 새지 않는 방수 원단, 무광 엠보싱 직조 질감</span></div>
+    <div><b>오염 방지</b><span>PVDF 표면 처리로 때가 덜 타고 관리가 쉽습니다</span></div>
+    <div><b>강한 내후성</b><span>습기·열·자외선에 강하고 오래 써도 유연함 유지</span></div>
+    <div><b>형태 안정성</b><span>잘 늘어나지 않아 주름 모양이 오래 유지됩니다</span></div>
+    <div><b>방염 성능</b><span>유럽·미국 방염 기준 충족 (B1, M2, NFPA701 등)</span></div>
+    <div><b>무(無) 프탈레이트</b><span>프탈레이트 가소제를 쓰지 않은 항진균 원단</span></div>
+  </div>
+  <table class="spec2">
+    <tr><th>종류</th><td>투광 (12가지 색) / 암막 (3가지 색) · 상담 때 실물 샘플로 고릅니다</td></tr>
+    <tr><th>원사</th><td>550/110 dtex 고강력 폴리에스터</td></tr>
+    <tr><th>중량</th><td>투광 630 g/㎡ · 암막 730 g/㎡</td></tr>
+    <tr><th>원단 폭</th><td>260 cm</td></tr>
+    <tr><th>인장강도</th><td>250/250 daN/5cm (EN ISO 1421)</td></tr>
+    <tr><th>인열강도</th><td>20/20 daN (DIN 53.363)</td></tr>
+    <tr><th>방염</th><td>B1 (DIN 4102-1) · M2 (NFP 92-506) · NFPA701 Class A · Euroclass B-s2,d0 (EN 13501-1) 등</td></tr>
+    <tr><th>품질관리</th><td>제조사 ISO 9001</td></tr>
+  </table>
+</div></section>
+<section ><div class="wrap">
   <p class="en">Where</p><h2>이런 공간에 시공합니다</h2>
   <div class="uses">
     <div><b>카페·식당 테라스</b><span>날씨와 상관없이 테라스 좌석 운영</span></div>
@@ -208,21 +243,46 @@ page('skyawning.html', '스카이어닝 | 자동 개폐형 지붕 시공 - 스�
      body, ld=[faq_ld], img='img/nh_sea.jpg')
 
 # ---------- pergola ----------
-body = sub('System Pergola', '시스템 파고라', '기둥과 지붕을 갖춘 독립형 야외 구조물. 마당과 정원, 리조트에 머물고 싶은 쉼터를 만듭니다.', 'img/nh_front.jpg', '시스템 파고라') + f'''
+body = sub('System Pergola', '시스템 파고라', '루버 날개 각도를 조절해 햇빛과 바람을 다루는 알루미늄 파고라. 마당과 정원, 루프탑에 머물고 싶은 쉼터를 만듭니다.', 'img/cases/sokcho-rooftop-cafe/01.jpg', '시스템 파고라') + f'''
 <section><div class="wrap two">
-  <div><p class="en">System Pergola</p><h2>공간 위에 새로 세우는 쉼터</h2>
-  <p class="lead">벽에 기댈 곳이 없는 마당이나 넓은 야외 공간에는 시스템 파고라가 잘 맞습니다. 지붕에 스카이어닝을 더하면 열고 닫는 파고라가 됩니다. LED 조명도 선택할 수 있습니다.</p>
-  <div class="cta-row"><a class="btn n" href="tel:16683034">전화 상담 {TEL}</a><a class="btn l" href="skyawning.html">스카이어닝 보기</a></div></div>
-  <img src="img/hero.jpg" alt="남해 리조트 테라스의 파고라와 스카이어닝 지붕">
+  <div><p class="en">System Pergola</p><h2>날개를 열면 햇살, 닫으면 지붕</h2>
+  <p class="lead">시스템 파고라는 알루미늄으로 만든 독립형 야외 구조물입니다. 지붕의 루버(날개) 각도를 조절해 햇빛을 가리거나 바람이 통하게 하고, 날개를 모두 닫으면 비를 막는 지붕이 됩니다. 빗물은 지붕 물받이를 따라 기둥 속으로 내려가 바닥으로 빠집니다.</p>
+  <p class="lead">벽이 없는 마당이나 루프탑에도 세울 수 있고, 지붕에 스카이어닝을 더하거나 LED 조명을 넣을 수도 있습니다.</p>
+  <div class="cta-row"><a class="btn n" href="tel:16683034">전화 상담 {TEL}</a><a class="btn l" href="projects.html">파고라 시공사례 보기</a></div></div>
+  <img src="img/cases/suji-cafe/01.jpg" alt="카페 테라스에 시공한 루버형 시스템 파고라">
 </div>
 <div class="wrap"><div class="feats">
-  <div><b>독립형 구조</b><span>벽 없이도 세울 수 있는 구조물</span></div>
-  <div><b>스카이어닝 결합</b><span>지붕을 열고 닫는 파고라로</span></div>
-  <div><b>LED 선택</b><span>밤에도 분위기 있는 공간</span></div>
-</div></div></section>'''
+  <div><b>100% 알루미늄</b><span>녹슬지 않는 알루미늄 구조물로 오래 씁니다</span></div>
+  <div><b>차양·통풍 조절</b><span>루버 날개 각도로 햇빛과 바람을 조절</span></div>
+  <div><b>기둥 배수</b><span>빗물이 기둥 속으로 빠지는 배수 구조 (시간당 최대 1,260L)</span></div>
+  <div><b>튼튼한 구조</b><span>하중 시험 55kg/㎡ · 풍동 시험 25m/s</span></div>
+  <div><b>수동 개폐</b><span>전기 공사 없이도 설치할 수 있는 수동식 개폐</span></div>
+  <div><b>국내 생산</b><span>국내에서 생산해 공급과 A/S가 빠릅니다</span></div>
+</div></div></section>
+<section style="background:var(--soft)"><div class="wrap">
+  <p class="en">Specification</p><h2>기본 사양</h2>
+  <table class="spec2">
+    <tr><th>기본 크기</th><td>가로 4,000mm × 세로 4,900mm × 높이 2,500mm (현장에 맞춰 크기 변경 가능)</td></tr>
+    <tr><th>주요 재질</th><td>알루미늄</td></tr>
+    <tr><th>개폐 방식</th><td>수동식 루버 각도 조절</td></tr>
+    <tr><th>배수량</th><td>시간당 1,260L</td></tr>
+    <tr><th>하중 시험</th><td>55kg/㎡</td></tr>
+    <tr><th>풍동 시험</th><td>25m/s</td></tr>
+    <tr><th>색상</th><td>짙은 회색 · 흰색 등 (상담 때 안내)</td></tr>
+  </table>
+</div></section>
+<section><div class="wrap">
+  <p class="en">Where</p><h2>이런 공간에 시공합니다</h2>
+  <div class="uses">
+    <div><b>카페 루프탑·테라스</b><span>바다·정원 전망을 살린 야외 좌석</span></div>
+    <div><b>주택 정원·데크</b><span>바비큐와 휴식을 위한 야외 거실</span></div>
+    <div><b>수영장 옆 쉼터</b><span>햇빛 양을 조절하는 그늘 공간</span></div>
+    <div><b>리조트·상업 공간</b><span>스카이어닝과 함께 쓰는 대형 현장</span></div>
+  </div>
+</div></section>'''
 page('pergola.html', '시스템 파고라 시공 | 스카이어닝 결합 파고라 - 스페이스D',
      '마당·정원·리조트에 세우는 독립형 시스템 파고라. 스카이어닝 지붕을 더해 열고 닫는 파고라로 시공합니다. 스페이스D 상담 1668-3034.',
-     body, img='img/nh_front.jpg')
+     body, img='img/cases/sokcho-rooftop-cafe/01.jpg')
 
 # ---------- projects (대표 시공사례, 현장별 상세 페이지) ----------
 import sys as _s0; _s0.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -239,6 +299,13 @@ extra_css = """
 .spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--navy);margin:8px 0 36px}
 .spec div{padding:18px 16px 18px 0;border-bottom:1px solid var(--line)}.spec small{display:block;color:var(--mute);font-size:14px}.spec b{font-size:18px}
 @media(max-width:700px){.spec{grid-template-columns:1fr}}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px}
+.types div{border:1px solid var(--line);border-radius:6px;padding:18px;background:#fff}
+.types img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff}
+.types b{display:block;font-size:19px;margin:12px 0 6px}.types span{color:var(--mute);font-size:15px;display:block}
+.types em{display:block;font-style:normal;font-size:13px;color:var(--navy);margin-top:10px}
+.spec2{width:100%;border-collapse:collapse;margin-top:24px;font-size:15px}.spec2 th,.spec2 td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:left;vertical-align:top}.spec2 th{width:30%;color:var(--navy);font-weight:600;background:var(--soft)}
+@media(max-width:800px){.types{grid-template-columns:1fr 1fr}}@media(max-width:520px){.types{grid-template-columns:1fr}}
 .cphotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
 .cphotos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}.cphotos img:first-child{grid-column:1/-1;aspect-ratio:16/9}
 @media(max-width:600px){.cphotos{grid-template-columns:1fr}}
