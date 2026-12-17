@@ -14,7 +14,25 @@ CASES = [
  dict(slug='busan-songdo-hotel', tab='sky', name='부산 송도 호텔 옥상', type='돔형 스카이어닝', place='호텔 옥상 정원',
       size='12m × 7.5m', n=3,
       desc='바다가 보이는 호텔 옥상 정원에 돔형 스카이어닝을 시공했습니다. 둥근 지붕선과 LED 조명이 밤에 특히 돋보이는 현장입니다.'),
- dict(slug='yangyang-resort', tab='sky', name='양양 리조트 가든하우스', type='기본 양개형 스카이어닝', place='리조트 야외 가든 카페',
-      size='26m × 19m', n=4,
-      desc='길이 26m, 돌출 19m의 대형 가든하우스에 기본 양개형 스카이어닝을 시공했습니다. 가운데에서 양쪽으로 열리는 지붕이라 넓은 공간도 시원하게 열립니다.'),
+ dict(slug='yangyang-resort', tab='sky', name='양양 더앤리조트 가든하우스', type='기본 양개형 스카이어닝', place='리조트 수영장 옆 가든하우스',
+      size='26m × 19m', n=14,
+      desc='길이 26m, 돌출 19m의 대형 가든하우스에 기본 양개형 스카이어닝을 시공했습니다. 가운데에서 양쪽으로 열리는 지붕이라 넓은 공간도 시원하게 열립니다. 드론 영상에서 큰 지붕이 닫히고 열리는 모습을 볼 수 있습니다.'),
+ dict(slug='sokcho-rooftop-cafe', tab='pergola', name='속초 바다 전망 카페 루프탑', type='루버형 시스템 파고라', place='카페 옥상 루프탑',
+      size='', n=6,
+      desc='속초 바다가 한눈에 보이는 카페 옥상 루프탑에 짙은 회색 루버형 시스템 파고라를 시공했습니다. 루버 날개를 열면 바닷바람과 햇살이 들어오고, 닫으면 비와 강한 햇빛을 막아 줍니다.'),
+ dict(slug='house-garden-pergola', tab='pergola', name='단독주택 정원 파고라', type='시스템 파고라 + 측면 루버 벽', place='단독주택 정원 데크',
+      size='', n=6,
+      desc='단독주택 정원 데크 위에 시스템 파고라를 놓고 한쪽 면은 고정 루버 벽으로 막아, 바비큐와 휴식을 즐기는 아늑한 야외 거실을 만들었습니다.'),
+ dict(slug='yangpyeong-pool', tab='pergola', name='양평 전원주택 수영장', type='화이트 루버형 시스템 파고라', place='전원주택 야외 수영장',
+      size='', n=5,
+      desc='양평 전원주택 야외 수영장과 테라스 위에 흰색 루버형 시스템 파고라를 시공했습니다. 루버 각도를 조절해 수영장에 드는 햇빛 양을 맞출 수 있습니다.'),
+ dict(slug='suji-cafe', tab='pergola', name='용인 수지 동천동 카페', type='루버형 시스템 파고라', place='카페 야외 테라스·정원',
+      size='', n=6,
+      desc='소나무 정원이 있는 카페 야외 테라스에 시스템 파고라를 시공했습니다. 비 오는 날에도 테라스 좌석을 쓸 수 있고, 맑은 날엔 루버를 열어 정원 분위기를 그대로 즐깁니다.'),
+ dict(slug='pangyo-house', tab='pergola', name='판교 개인주택 테라스', type='루버형 시스템 파고라', place='개인주택 테라스',
+      size='', n=3,
+      desc='판교 개인주택 테라스에 시스템 파고라를 시공해, 햇빛과 비를 피하면서도 바깥 공기를 즐길 수 있는 가족 휴식 공간을 만들었습니다.'),
 ]
+
+for _c in CASES:
+    _c.setdefault('videos', ['video.mp4'] if __import__('os').path.exists(f"img/cases/{_c['slug']}/video.mp4") else [])

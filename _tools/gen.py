@@ -265,13 +265,14 @@ page('projects.html', '스카이어닝 시공사례 | 리조트·여객선 대�
 for c in CASES:
     fn = f'case-{c["slug"]}.html'
     photos = ''.join(f'<img src="img/cases/{c["slug"]}/{k:02d}.jpg" alt="{c["name"]} {c["type"]} 시공 사진 {k}" loading="{"eager" if k==1 else "lazy"}">' for k in range(1, c['n']+1))
+    vids = ''.join(f'<video src="img/cases/{c["slug"]}/{v}" poster="img/cases/{c["slug"]}/{v[:-4]}.jpg" controls muted playsinline preload="none" style="width:100%;border-radius:6px;margin:0 0 18px;background:#000"></video>' for v in c.get('videos', []))
     spec = f'<div><small>제품</small><b>{c["type"]}</b></div><div><small>현장</small><b>{c["place"]}</b></div><div><small>크기</small><b>{c["size"] or "현장 맞춤"}</b></div>'
     others = ''.join(card(o) for o in CASES if o['slug'] != c['slug'])[:0]
     body = sub('Project', c['name'], c['type'] + ' 시공사례', f'img/cases/{c["slug"]}/01.jpg', '<a href="projects.html">시공실적</a> › ' + c['name']) + f'''
 <section><div class="wrap">
   <div class="spec">{spec}</div>
   <p class="lead">{c["desc"]}</p>
-  <div class="cphotos">{photos}</div>
+  {vids}<div class="cphotos">{photos}</div>
   <div class="cta-row"><a class="btn n" href="contact.html">우리 현장도 상담받기</a><a class="btn l" href="projects.html">다른 시공사례 보기</a></div>
 </div></section>'''
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
