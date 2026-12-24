@@ -353,6 +353,7 @@ extra_css = """
 .cphotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
 .cphotos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}.cphotos img:first-child{grid-column:1/-1;aspect-ratio:16/9}
 @media(max-width:600px){.cphotos{grid-template-columns:1fr}}
+.cstory{max-width:820px;margin:44px 0 10px}.cstory h2{font-size:26px;margin:0 0 16px}.cstory h3{font-size:19px;margin:30px 0 10px}.cstory p{font-size:16.5px;line-height:1.85;color:#333;margin:0 0 14px}.cstory a{color:#08397C;font-weight:700}.crel-h{font-size:22px;margin:56px 0 18px}
 """
 open(OUT + 'style.css', 'a').write(extra_css)
 
@@ -375,16 +376,31 @@ page('projects.html', '스카이어닝 시공사례 | 리조트·여객선 대�
 
 for c in CASES:
     fn = f'case-{c["slug"]}.html'
-    photos = ''.join(f'<img src="img/cases/{c["slug"]}/{k:02d}.jpg" alt="{c["name"]} {c["type"]} 시공 사진 {k}" loading="{"eager" if k==1 else "lazy"}">' for k in range(1, c['n']+1))
+    photos = ''.join(f'<img src="img/cases/{c["slug"]}/{k:02d}.jpg" alt="{c["name"]} {c["type"]} 시공 사진 {k} ({c["place"]}) - 스페이스D 스카이어닝" loading="{"eager" if k==1 else "lazy"}">' for k in range(1, c['n']+1))
     vids = ''.join(f'<video src="img/cases/{c["slug"]}/{v}" poster="img/cases/{c["slug"]}/{v[:-4]}.jpg" controls playsinline preload="none" style="width:100%;border-radius:6px;margin:0 0 18px;background:#000"></video>' for v in c.get('videos', []))
     spec = f'<div><small>제품</small><b>{c["type"]}</b></div><div><small>현장</small><b>{c["place"]}</b></div><div><small>크기</small><b>{c["size"] or "현장 맞춤"}</b></div>'
+    import cases_body as _cb
+    _paras = ''.join(f'<p>{t}</p>' for t in _cb.BODY.get(c['slug'], []))
+    if c['tab'] == 'sky':
+        _ti = _cb.type_info(c['type'])
+        _info = (f'<h3>{c["type"]}이란?</h3><p>{_ti}</p>' if _ti else '') + f'<h3>스카이어닝이란?</h3><p>{_cb.COMMON}</p><p><a href="skyawning.html">스카이어닝 형태별 제품 정보 보기 ›</a></p>'
+    else:
+        _info = f'<h3>시스템 파고라란?</h3><p>{_cb.PERGOLA_INFO}</p><p><a href="pergola.html">시스템 파고라 제품 정보 보기 ›</a></p>'
+    _story = f'<div class="cstory"><h2>현장 소개</h2>{_paras}{_info}</div>' if _paras else ''
+    _key = next((k for k, _ in _cb.TYPE_INFO if k in c['type']), None) if c['tab'] == 'sky' else None
+    _rel = [o for o in CASES if o['slug'] != c['slug'] and o['tab'] == c['tab'] and (_key is None or _key in o['type'])][:3]
+    if len(_rel) < 3:
+        _rel += [o for o in CASES if o['slug'] != c['slug'] and o['tab'] == c['tab'] and o not in _rel][:3 - len(_rel)]
+    _relhtml = f'<h2 class="crel-h">비슷한 시공사례</h2><div class="cgrid crel">{"".join(card(o) for o in _rel)}</div>'
     others = ''.join(card(o) for o in CASES if o['slug'] != c['slug'])[:0]
     body = sub('Project', c['name'], c['type'] + ' 시공사례', f'img/cases/{c["slug"]}/01.jpg', '<a href="projects.html">시공실적</a> › ' + c['name']) + f'''
 <section><div class="wrap">
   <div class="spec">{spec}</div>
   <p class="lead">{c["desc"]}</p>
   {vids}<div class="cphotos">{photos}</div>
+  {_story}
   <div class="cta-row"><a class="btn n" href="contact.html">우리 현장도 상담받기</a><a class="btn l" href="projects.html">다른 시공사례 보기</a></div>
+  {_relhtml}
 </div></section>'''
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE + "/"},
