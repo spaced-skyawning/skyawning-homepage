@@ -159,6 +159,26 @@ mid = mid.replace('<a class="panel big" href="projects.html">', '<a class="panel
 mid = mid.replace('<a class="panel" href="projects.html"><img src="img/nh_front.jpg"', '<a class="panel" href="pergola.html"><img src="img/nh_front.jpg"')
 mid = mid.replace('<h2>사업영역</h2>', '<h2>사업영역</h2>')
 script = re.search(r'(<script>.*?</script>)', s, re.S).group(1)
+# ---- 디자인 개선(두목 12-24): 첫 화면 영상, 시공실적 띠는 실제 사례로, 내릴 때 나타나기 ----
+_hv = [('img/hero/open', '남해 리조트 대형 테라스 스카이어닝 지붕이 열리는 모습', '지붕 열림'),
+       ('img/hero/ship', '울릉크루즈 대형 여객선 갑판 위 스카이어닝 드론 영상', '울릉크루즈'),
+       ('img/hero/night', '야간 조명이 켜진 대형 테라스 스카이어닝 지붕', '야간 조명')]
+if all(os.path.exists(os.path.join(OUT, v + '.mp4')) for v, _, _ in _hv):
+    _sl = ''.join(f'<div class="slide{" on" if k == 0 else ""}"><video src="{v}.mp4" poster="{v}.jpg" muted playsinline loop preload="{"auto" if k == 0 else "none"}" aria-label="{a}"></video></div>' for k, (v, a, _) in enumerate(_hv))
+    hero = re.sub(r'(<section class="hero" id="top">\s*)(<div class="slide.*?</div>\s*)+(?=<div class="copy">)', lambda m: m.group(1) + _sl + '\n  ', hero, flags=re.S)
+    _dt = ''.join(f'<button{" class=\"on\"" if k == 0 else ""} aria-label="{k+1}번 영상"><span>{t}</span></button>' for k, (_, _, t) in enumerate(_hv))
+    hero = re.sub(r'<div class="dots" id="dots">.*?</div>', f'<div class="dots" id="dots">{_dt}</div>', hero, flags=re.S)
+    script = script.replace("slides.forEach((s,k)=>s.classList.toggle('on',k===cur));",
+        "slides.forEach((s,k)=>{s.classList.toggle('on',k===cur);const v=s.querySelector('video');if(v){if(k===cur){v.preload='auto';v.currentTime=0;if(!still)v.play().catch(()=>{})}else v.pause()}});")
+    script = script.replace("timer=setTimeout(()=>show(cur+1),6000)", "timer=setTimeout(()=>show(cur+1),9000)")
+import sys as _s9; _s9.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import cases_data as _cd0
+_strip = ''.join(f'<a class="case rv" href="case-{c["slug"]}.html"><img src="img/cases/{c["slug"]}/01.jpg" alt="{c["name"]} {c["type"]} 시공사례" loading="lazy"><b>{c["name"]}</b><span>{c["type"]}</span></a>' for c in _cd0.CASES if c['tab'] == 'sky')
+mid = re.sub(r'(<div class="strip" id="strip">).*?(</div>\s*</div>\s*</section>)', lambda m: m.group(1) + _strip + '\n    ' + m.group(2), mid, count=1, flags=re.S)
+mid = mid.replace('<div class="pics">\n      <img', '<div class="pics">\n      <img class="rv"').replace('<img src="img/sd_night.jpg" alt="야간', '<img class="rv" src="img/sd_night.jpg" alt="야간').replace('<img src="img/ul_in.jpg"', '<img class="rv" src="img/ul_in.jpg"')
+script = script.replace("if(!still&&'IntersectionObserver' in window){", """if(!still&&'IntersectionObserver' in window){
+    const rv=[...document.querySelectorAll('.rv')];document.documentElement.classList.add('rv-on');
+    const io2=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io2.unobserve(en.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+    rv.forEach((e,i)=>{e.style.transitionDelay=(i%4)*90+'ms';io2.observe(e)});""",1)
 body = f'<div style="position:relative">{header(False,"index.html")}{hero}</div>' + mid
 # index builds its own transparent header inside hero wrapper
 page_html_body = body
@@ -353,6 +373,7 @@ extra_css = """
 .cphotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
 .cphotos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}.cphotos img:first-child{grid-column:1/-1;aspect-ratio:16/9}
 @media(max-width:600px){.cphotos{grid-template-columns:1fr}}
+.hero .slide video{width:100%;height:100%;object-fit:cover;display:block}.rv-on .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.rv-on .rv.in{opacity:1;transform:none}a.case{color:inherit;text-decoration:none;display:block}
 .cstory{max-width:820px;margin:44px 0 10px}.cstory h2{font-size:26px;margin:0 0 16px}.cstory h3{font-size:19px;margin:30px 0 10px}.cstory p{font-size:16.5px;line-height:1.85;color:#333;margin:0 0 14px}.cstory a{color:#08397C;font-weight:700}.crel-h{font-size:22px;margin:56px 0 18px}
 """
 open(OUT + 'style.css', 'a').write(extra_css)
