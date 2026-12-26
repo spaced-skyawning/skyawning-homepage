@@ -562,7 +562,7 @@ body = sub('Sky Awning Guide', '스카이어닝 가이드', '스카이어닝을 
 <p class="lead">종류, 시스템 파고라와의 차이, 설치 전 확인할 것, 견적이 달라지는 이유까지. 2026년 현재 시공 현장 2,000곳 돌파, 스페이스D가 정리했습니다.</p>
 <div class="glist">{_gl}</div></div></section>'''
 page('guide.html', '스카이어닝 가이드 | 종류·차이·설치 전 확인·견적 - 스페이스D',
-     '스카이어닝 종류, 시스템 파고라와 차이, 설치 전 확인할 것(불법 여부), 견적이 달라지는 이유, 접이식 어닝과 차이를 정리한 스페이스D 스카이어닝 가이드.',
+     '스카이어닝 종류, 시스템 파고라와 차이, 설치 전 확인할 것, 견적이 달라지는 이유, 접이식 어닝과 차이를 정리한 스페이스D 스카이어닝 가이드.',
      body, img='img/nh_sea.jpg')
 # ---------- sitemap / robots ----------
 pages = ['', 'skyawning.html', 'pergola.html', 'projects.html', 'about.html', 'contact.html', 'guide.html'] + [f'guide-{g["slug"]}.html' for g in GUIDES] + [f'case-{c["slug"]}.html' for c in CASES]
