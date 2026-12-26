@@ -192,7 +192,7 @@ if HERO9:
 .h9{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;overflow:clip;color:#fff;background:#0b1e2c}
 .h9 .hs{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;z-index:1}.h9 .hs.on{opacity:1;z-index:2}
 .h9 .bgi{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.14);transition:transform 9s linear}.h9 .hs.on .bgi{transform:scale(1.02)}
-.h9 .hs:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0007 0,#0000 30%,#0000 45%,#0b1e2cd9 100%)}
+.h9 .hs:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0007 0,#0000 30%,#0000 45%,#0b1e2cd9 100%)}@media(max-width:760px){.h9 .hs:after{background:linear-gradient(180deg,#0007 0,#0000 22%,#0b1e2c55 40%,#0b1e2ce6 72%,#0b1e2cf2 100%)}.h9 .in{text-shadow:0 1px 3px #000a,0 0 14px #0006}}
 .h9 .in{position:absolute;left:5vw;right:5vw;bottom:19vh;z-index:3}
 .h9 small{display:inline-block;font-size:14px;letter-spacing:.2em;font-weight:500;margin-bottom:18px;opacity:0;transform:translateY(20px);transition:.9s .3s}
 .h9 h1,.h9 .h{font-size:clamp(36px,6vw,88px);line-height:1.12;margin:0;font-weight:900;letter-spacing:-2px;color:#fff}
@@ -454,6 +454,11 @@ page('projects.html', '스카이어닝 시공사례 | 리조트·여객선 대�
      '울릉크루즈 대형 여객선, 남해 쏠비치 리조트, 강원랜드 야외 레스토랑 등 스페이스D 스카이어닝 대표 시공사례. 2026년 현재 시공 현장 2,000곳 돌파.',
      body, script=tabjs, img='img/cases/ulleung-cruise/01.jpg')
 
+# 12-26 두목 "필요한 건 바로 적용": 시공사례 화면에서 내릴 때 사진·글이 부드럽게 올라옴(움직임 줄이기 설정이면 안 움직임). 되돌리기: _CASE_RV = ''
+_CASE_RV = """<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+var el=[].slice.call(document.querySelectorAll('.cphotos img,.aivid,.cstory,.crel a,.mhead'));document.documentElement.classList.add('rv-on');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -30px 0px'});
+el.forEach(function(e,i){e.classList.add('rv');e.style.transitionDelay=(i%2)*90+'ms';io.observe(e)})})();</script>"""
 for c in CASES:
     fn = f'case-{c["slug"]}.html'
     photos = ''.join(f'<img src="img/cases/{c["slug"]}/{k:02d}.jpg" alt="{c["name"]} {c["type"]} 시공 사진 {k} ({c["place"]}) - 스페이스D 스카이어닝" loading="{"eager" if k==1 else "lazy"}">' for k in range(1, c['n']+1))
@@ -497,7 +502,7 @@ for c in CASES:
         {"@type": "ListItem", "position": 2, "name": "시공실적", "item": SITE + "/projects.html"},
         {"@type": "ListItem", "position": 3, "name": c['name'], "item": SITE + "/" + fn}]}
     page(fn, f'{c["name"]} {c["type"]} 시공사례 | 스카이어닝 스페이스D',
-         f'{c["name"]}({c["place"]}) {c["type"]} 시공사례. {c["desc"][:60]}', body, ld=[ld], img=f'img/cases/{c["slug"]}/01.jpg')
+         f'{c["name"]}({c["place"]}) {c["type"]} 시공사례. {c["desc"][:60]}', body, ld=[ld], img=f'img/cases/{c["slug"]}/01.jpg', script=_CASE_RV)
 
 # ---------- about ----------
 body = sub('About Space D', '시공 이력이 증명하는 기업', '스카이어닝 · 시스템 파고라 전문 시공', 'img/h2.jpg', '회사소개') + f'''
