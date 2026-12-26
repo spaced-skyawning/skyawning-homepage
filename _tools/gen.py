@@ -179,6 +179,54 @@ script = script.replace("if(!still&&'IntersectionObserver' in window){", """if(!
     const rv=[...document.querySelectorAll('.rv')];document.documentElement.classList.add('rv-on');
     const io2=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io2.unobserve(en.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
     rv.forEach((e,i)=>{e.style.transitionDelay=(i%4)*90+'ms';io2.observe(e)});""",1)
+# ---- 첫 화면 시안 9(두목 12-26 "9번을 적용해 줘"): 네 현장 큰 사진 슬라이드. 되돌리려면 HERO9 = False ----
+HERO9 = True
+_H9 = [('img/hero9/nh03.jpg', 'center', 'NAMHAE', '바다 앞 41m,', '하늘을 여닫는 지붕', '남해 리조트 해변 테라스 · 기본 양개형 + 파고라 · 약 41m × 19m', '남해 리조트', 'case-namhae-solbeach.html', '남해 리조트 해변 테라스 대형 스카이어닝 지붕'),
+       ('img/hero9/yp03.jpg', 'center', 'YANGYANG', '수영장 옆 26m,', '건물 지붕을 통째로', '양양 리조트 수영장 옆 대형 지붕 · 기본 양개형 · 26m × 19m', '양양 리조트', 'case-yangyang-pool-terrace.html', '양양 리조트 수영장 옆 대형 스카이어닝 지붕'),
+       ('img/hero9/gw05.jpg', 'center', 'JEONGSEON', '44m 아치 지붕,', '리조트 레스토랑을 덮다', '정선 강원랜드 야외 레스토랑 · 아치 양개형 · 44m × 19.6m', '정선 강원랜드', 'case-gangwonland-bbq.html', '정선 강원랜드 야외 레스토랑 아치 양개형 스카이어닝'),
+       ('img/hero9/cantup.jpg', '60% 40%', 'CHEONGJU', '기둥 없이,', '길게 뻗은 지붕', '청주 공장 하역장 · 캔틸레버형 · 앞 기둥 없음', '청주 공장', 'projects.html', '청주 공장 하역장 캔틸레버형 스카이어닝을 아래에서 올려다본 모습')]
+if HERO9:
+    _h9css = '''<style>
+.h9{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;color:#fff;background:#0b1e2c}
+.h9 .hs{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;z-index:1}.h9 .hs.on{opacity:1;z-index:2}
+.h9 .bgi{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.14);transition:transform 9s linear}.h9 .hs.on .bgi{transform:scale(1.02)}
+.h9 .hs:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0007 0,#0000 30%,#0000 45%,#0b1e2cd9 100%)}
+.h9 .in{position:absolute;left:5vw;right:5vw;bottom:19vh;z-index:3}
+.h9 small{display:inline-block;font-size:14px;letter-spacing:.2em;font-weight:500;margin-bottom:18px;opacity:0;transform:translateY(20px);transition:.9s .3s}
+.h9 h1,.h9 .h{font-size:clamp(36px,6vw,88px);line-height:1.12;margin:0;font-weight:900;letter-spacing:-2px;color:#fff}
+.h9 .h span{display:block;overflow:hidden}.h9 .h span i{display:block;font-style:normal;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .4s}
+.h9 .h span:nth-child(2) i{transition-delay:.58s}
+.h9 .cap{font-size:15px;line-height:1.7;margin:26px 0 0;border-left:2px solid #F2B705;padding-left:14px;opacity:0;transform:translateY(20px);transition:.9s .9s;color:#fff}
+.h9 .cap a{color:#fff;text-decoration:underline;text-underline-offset:3px;margin-left:8px;opacity:.85}
+.h9 .hs.on small,.h9 .hs.on .cap{opacity:.95;transform:none}.h9 .hs.on .h span i{transform:none}
+.h9 .tabs{position:absolute;left:5vw;right:5vw;bottom:6vh;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.h9 .tabs button{background:none;border:0;color:#fff;text-align:left;cursor:pointer;padding:14px 0 0;position:relative;font:inherit;opacity:.6;transition:.3s}
+.h9 .tabs button:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#ffffff40}
+.h9 .tabs button i{position:absolute;left:0;top:0;height:2px;width:0;background:#F2B705}
+.h9 .tabs button.on{opacity:1}.h9 .tabs button.on i{animation:h9fill 6s linear forwards}
+.h9 .tabs b{font-size:13px;color:#F2B705;margin-right:8px}.h9 .tabs span{font-size:15px;font-weight:700}
+@keyframes h9fill{to{width:100%}}
+.h9 .hcta{position:absolute;right:5vw;top:50%;z-index:5;background:#fff;color:#0E2233;padding:16px 30px;border-radius:50px;font-weight:700;text-decoration:none}
+.h9 .pause{position:absolute;right:5vw;bottom:calc(6vh + 52px);z-index:5;background:#0004;border:1px solid #fff6;color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer}
+@media(max-width:900px){.h9 .hcta{display:none}.h9 .pause{bottom:calc(6vh + 120px)}.h9 .tabs{gap:8px}.h9 .tabs span{font-size:12px;display:block}.h9 .tabs b{display:block}.h9 .in{bottom:20vh}}
+@media(prefers-reduced-motion:reduce){.h9 *{animation:none!important;transition:none!important}.h9 .h span i{transform:none}}
+</style>'''
+    _hs = ''
+    for k, (img, pos, en, l1, l2, cap, tab, href, alt) in enumerate(_H9):
+        tag = 'h1' if k == 0 else 'p'
+        _hs += (f'<div class="hs{" on" if k == 0 else ""}"><div class="bgi" role="img" aria-label="{alt}" style="background-image:url({img});background-position:{pos}"></div>'
+                f'<div class="in"><small>SKYAWNING · {en}</small><{tag} class="h"><span><i>{l1}</i></span><span><i>{l2}</i></span></{tag}>'
+                f'<p class="cap">{cap}<a href="{href}">자세히 보기</a></p></div></div>')
+    _tb = ''.join(f'<button type="button"{" class=\"on\"" if k == 0 else ""} aria-label="{t[6]}"><i></i><b>0{k+1}</b><span>{t[6]}</span></button>' for k, t in enumerate(_H9))
+    hero = (_h9css + f'<section class="h9" id="top">{_hs}<a class="hcta" href="contact.html">현장 상담 받기 →</a>'
+            f'<button type="button" class="pause" id="h9ps" aria-label="멈춤">❚❚</button><div class="tabs" id="h9tb">{_tb}</div></section>'
+            '<script>(function(){const hero=document.getElementById("top"),HS=[...hero.querySelectorAll(".hs")],TB=[...document.getElementById("h9tb").children],ps=document.getElementById("h9ps");let hi=0,ht,run=!matchMedia("(prefers-reduced-motion: reduce)").matches;'
+            'function hshow(i){hi=i;HS.forEach((h,j)=>h.classList.toggle("on",j==i));TB.forEach((b,j)=>{b.classList.remove("on");void b.offsetWidth;b.classList.toggle("on",j==i)});clearTimeout(ht);if(run)ht=setTimeout(()=>hshow((hi+1)%HS.length),6000)}'
+            'TB.forEach((b,i)=>b.onclick=()=>hshow(i));'
+            'ps.onclick=()=>{run=!run;ps.textContent=run?"❚❚":"▶";ps.setAttribute("aria-label",run?"멈춤":"재생");TB.forEach(b=>b.querySelector("i").style.animationPlayState=run?"running":"paused");if(run)hshow(hi);else clearTimeout(ht)};'
+            'let tx=null;hero.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});hero.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)hshow((hi+(d<0?1:-1)+HS.length)%HS.length);tx=null});'
+            'hshow(0)})()</script>')
+    script = script.replace('  show(0);', '  if(slides.length)show(0);', 1)
 body = f'<div style="position:relative">{header(False,"index.html")}{hero}</div>' + mid
 # index builds its own transparent header inside hero wrapper
 page_html_body = body
