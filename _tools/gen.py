@@ -57,6 +57,8 @@ open(OUT + 'style.css', 'w').write(css)
 
 NAV = [('about.html', '회사소개'), ('skyawning.html', '스카이어닝'), ('pergola.html', '시스템 파고라'),
        ('projects.html', '시공실적'), ('guide.html', '가이드'), ('contact.html', '상담문의')]
+# 두목 12-26 "새 홈페이지에도 기존 로고": 기존 홈피 SD 로고(원본 로고244, 글자만 흰색). 되돌리려면 LOGO_IMG = LOGO + '스페이스D'
+LOGO_IMG = '<img class="logo-sd" src="img/logo_sd.png" width="216" height="104" alt="스페이스D SD 로고">'
 LOGO = '''<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#fff"/><path d="M8 17 L20 9 L32 17" fill="none" stroke="#3a9bff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 20h18M11 25h18M11 30h18" stroke="#0a1a3f" stroke-width="2.6" stroke-linecap="round"/></svg>'''
 
 ORG = {
@@ -71,7 +73,7 @@ def header(solid, cur):
     links = ''.join(f'<a href="{h}"{" aria-current=page" if h==cur else ""}>{t}</a>' for h, t in NAV)
     return f'''<header class="{'solid' if solid else ''}">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="스페이스D 홈">{LOGO}스페이스D</a>
+    <a class="logo" href="index.html" aria-label="스페이스D 홈">{LOGO_IMG}</a>
     <nav>{links}</nav>
     <a class="call" href="tel:16683034">{TEL}</a>
     <button class="mbtn" type="button" aria-label="메뉴 열기" onclick="document.getElementById('mnav').classList.add('open')">☰</button>
@@ -563,5 +565,5 @@ pages = ['', 'skyawning.html', 'pergola.html', 'projects.html', 'about.html', 'c
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
      ''.join(f'  <url><loc>{SITE}/{p}</loc><lastmod>2026-12-17</lastmod></url>\n' for p in pages) + '</urlset>\n'
 open(OUT + 'sitemap.xml', 'w').write(sm)
-open(OUT + 'robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+open(OUT + 'robots.txt', 'w').write(f'User-agent: *\nDisallow: /gbp/\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 print('ok')
