@@ -429,6 +429,10 @@ extra_css = """
 .cphotos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}.cphotos img:first-child{grid-column:1/-1;aspect-ratio:16/9}
 @media(max-width:600px){.cphotos{grid-template-columns:1fr}}
 .hero .slide video{width:100%;height:100%;object-fit:cover;display:block}.rv-on .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.rv-on .rv.in{opacity:1;transform:none}a.case{color:inherit;text-decoration:none;display:block}
+.msec .cphotos img:nth-child(even):last-child{grid-column:1/-1;aspect-ratio:16/9}.msec{margin:44px 0 0}.mhead{margin:0 0 18px}.mhead h2{font-size:26px;margin:8px 0 6px}.mhead p{color:#5c6b78;font-size:15.5px;margin:0}
+.mtag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.02em;padding:5px 12px;border-radius:99px}.mtag.real{background:#e6eef8;color:#08397C}.mtag.aitag{background:#fff2d6;color:#8a5a00}
+.msec.ai{background:#f6f8fb;border:1px solid var(--line);border-radius:8px;padding:28px}.aivid{margin:0}.aivid video{width:100%;border-radius:6px;background:#000;display:block}.aivid figcaption{font-size:14px;color:#5c6b78;margin-top:10px;line-height:1.6}
+@media(max-width:600px){.msec.ai{padding:18px 14px}.mhead h2{font-size:22px}}
 .cstory{max-width:820px;margin:44px 0 10px}.cstory h2{font-size:26px;margin:0 0 16px}.cstory h3{font-size:19px;margin:30px 0 10px}.cstory p{font-size:16.5px;line-height:1.85;color:#333;margin:0 0 14px}.cstory a{color:#08397C;font-weight:700}.crel-h{font-size:22px;margin:56px 0 18px}
 """
 open(OUT + 'style.css', 'a').write(extra_css)
@@ -456,15 +460,20 @@ for c in CASES:
     vids = ''.join(f'<video src="img/cases/{c["slug"]}/{v}" poster="img/cases/{c["slug"]}/{v[:-4]}.jpg" controls playsinline preload="none" style="width:100%;border-radius:6px;margin:0 0 18px;background:#000"></video>' for v in c.get('videos', []))
     # 두목 12-26: 실제 시공 사진 + 'AI로 연출한 활용 모습' 영상(있을 때만). 파일 img/cases/<slug>/ai_video.mp4(+ai_video.jpg), 두목 OK 후에만 넣기
     _aivid = ''
+    _media = f'{vids}<div class="cphotos">{photos}</div>'
     if os.path.exists(os.path.join(OUT, f'img/cases/{c["slug"]}/ai_video.mp4')):
-        _aivid = (f'<h2 style="margin:40px 0 14px;font-size:24px">이 공간, 이렇게 쓰여요</h2><figure class="aivid" style="margin:0 0 22px"><video src="img/cases/{c["slug"]}/ai_video.mp4" poster="img/cases/{c["slug"]}/ai_video.jpg" controls playsinline preload="none" style="width:100%;border-radius:6px;background:#000"></video>'
-                 f'<figcaption style="font-size:14px;color:#5c6b78;margin-top:8px">이 공간의 활용 모습을 AI로 연출했습니다. 위의 사진들은 실제 시공 사진입니다.</figcaption></figure>')
+        # 두목 12-26 "실제 시공 사진이랑 지금 영상이랑": 실제 촬영 / AI 연출을 칸으로 나눠 구분. 되돌리기: 이 블록 지우면 예전 배치
+        _media = (f'<div class="msec"><div class="mhead"><span class="mtag real">실제 촬영</span><h2>실제 시공 현장</h2><p>스페이스D가 시공한 현장을 그대로 찍은 영상과 사진입니다.</p></div>'
+                  f'{vids}<div class="cphotos">{photos}</div></div>')
+        _aivid = (f'<div class="msec ai"><div class="mhead"><span class="mtag aitag">AI 연출</span><h2>이 공간, 이렇게 쓰여요</h2><p>실제 시공한 이 공간이 손님들에게 어떻게 쓰이는지 AI로 연출한 영상입니다.</p></div>'
+                  f'<figure class="aivid"><video src="img/cases/{c["slug"]}/ai_video.mp4" poster="img/cases/{c["slug"]}/ai_video.jpg" controls playsinline preload="none"></video>'
+                  f'<figcaption>※ 이 공간의 활용 모습을 AI로 연출했습니다. 위의 영상과 사진은 실제 시공 현장입니다.</figcaption></figure></div>')
     spec = f'<div><small>제품</small><b>{c["type"]}</b></div><div><small>현장</small><b>{c["place"]}</b></div><div><small>크기</small><b>{c["size"] or "현장 맞춤"}</b></div>'
     import cases_body as _cb
     _paras = ''.join(f'<p>{t}</p>' for t in _cb.BODY.get(c['slug'], []))
     if c['tab'] == 'sky':
         _ti = _cb.type_info(c['type'])
-        _info = (f'<h3>{c["type"]}이란?</h3><p>{_ti}</p>' if _ti else '') + f'<h3>스카이어닝이란?</h3><p>{_cb.COMMON}</p><p><a href="skyawning.html">스카이어닝 형태별 제품 정보 보기 ›</a></p>'
+        _info = (f'<h3>{c["type"].split(" +")[0]}이란?</h3><p>{_ti}</p>' if _ti else '') + f'<h3>스카이어닝이란?</h3><p>{_cb.COMMON}</p><p><a href="skyawning.html">스카이어닝 형태별 제품 정보 보기 ›</a></p>'
     else:
         _info = f'<h3>시스템 파고라란?</h3><p>{_cb.PERGOLA_INFO}</p><p><a href="pergola.html">시스템 파고라 제품 정보 보기 ›</a></p>'
     _story = f'<div class="cstory"><h2>현장 소개</h2>{_paras}{_info}</div>' if _paras else ''
@@ -478,7 +487,7 @@ for c in CASES:
 <section><div class="wrap">
   <div class="spec">{spec}</div>
   <p class="lead">{c["desc"]}</p>
-  {vids}<div class="cphotos">{photos}</div>{_aivid}
+  {_media}{_aivid}
   {_story}
   <div class="cta-row"><a class="btn n" href="contact.html">우리 현장도 상담받기</a><a class="btn l" href="projects.html">다른 시공사례 보기</a></div>
   {_relhtml}
