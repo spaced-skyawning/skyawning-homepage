@@ -184,10 +184,10 @@ HERO9 = True
 _H9 = [('img/hero9/nh03.jpg', 'center', 'NAMHAE', '바다 앞 41m,', '하늘을 여닫는 지붕', '남해 리조트 해변 테라스 · 기본 양개형 + 파고라 · 약 41m × 19m', '남해 리조트', 'case-namhae-solbeach.html', '남해 리조트 해변 테라스 대형 스카이어닝 지붕'),
        ('img/hero9/yp03.jpg', 'center', 'YANGYANG', '수영장 옆 26m,', '건물 지붕을 통째로', '양양 리조트 수영장 옆 대형 지붕 · 기본 양개형 · 26m × 19m', '양양 리조트', 'case-yangyang-pool-terrace.html', '양양 리조트 수영장 옆 대형 스카이어닝 지붕'),
        ('img/hero9/gw05.jpg', 'center', 'JEONGSEON', '44m 아치 지붕,', '리조트 레스토랑을 덮다', '정선 강원랜드 야외 레스토랑 · 아치 양개형 · 44m × 19.6m', '정선 강원랜드', 'case-gangwonland-bbq.html', '정선 강원랜드 야외 레스토랑 아치 양개형 스카이어닝'),
-       ('img/hero9/cantup.jpg', '60% 40%', 'CHEONGJU', '기둥 없이,', '길게 뻗은 지붕', '청주 공장 하역장 · 캔틸레버형 · 앞 기둥 없음', '청주 공장', 'projects.html', '청주 공장 하역장 캔틸레버형 스카이어닝을 아래에서 올려다본 모습')]
+       ('img/hero9/cant2.jpg', 'fit', 'CHEONGJU', '기둥 없이,', '길게 뻗은 지붕', '청주 공장 하역장 · 캔틸레버형 · 앞 기둥 없음', '청주 공장', 'projects.html', '청주 공장 하역장 캔틸레버형 스카이어닝을 아래에서 올려다본 모습')]
 if HERO9:
     _h9css = '''<style>
-.h9{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;color:#fff;background:#0b1e2c}
+.h9{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;overflow:clip;color:#fff;background:#0b1e2c}
 .h9 .hs{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;z-index:1}.h9 .hs.on{opacity:1;z-index:2}
 .h9 .bgi{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.14);transition:transform 9s linear}.h9 .hs.on .bgi{transform:scale(1.02)}
 .h9 .hs:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0007 0,#0000 30%,#0000 45%,#0b1e2cd9 100%)}
@@ -208,13 +208,18 @@ if HERO9:
 @keyframes h9fill{to{width:100%}}
 .h9 .hcta{position:absolute;right:5vw;top:50%;z-index:5;background:#fff;color:#0E2233;padding:16px 30px;border-radius:50px;font-weight:700;text-decoration:none}
 .h9 .pause{position:absolute;right:5vw;bottom:calc(6vh + 52px);z-index:5;background:#0004;border:1px solid #fff6;color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer}
-@media(max-width:900px){.h9 .hcta{display:none}.h9 .pause{bottom:calc(6vh + 120px)}.h9 .tabs{gap:8px}.h9 .tabs span{font-size:12px;display:block}.h9 .tabs b{display:block}.h9 .in{bottom:20vh}}
+.h9 .hs.fit .bgi{transform:none!important}.h9 .fg{position:absolute;z-index:1;right:4vw;top:100px;width:62vw;height:calc(100vh - 6vh - 164px);object-fit:contain;object-position:right center}.h9:has(.hs.fit.on) .hcta{opacity:0;pointer-events:none}.h9 .hs.fit .in{left:5vw;right:auto;width:28vw;bottom:auto;top:50%;transform:translateY(-50%)}.h9 .hs.fit .h{font-size:clamp(34px,3.6vw,58px)}
+@media(max-width:900px){.h9 .hcta{display:none}.h9 .fg{left:0;right:0;top:72px;bottom:auto;width:100%;height:36vh;object-position:center top}.h9 .hs.fit .in{left:5vw;width:auto;right:5vw;top:auto;bottom:20vh;transform:none}.h9 .pause{bottom:calc(6vh + 120px)}.h9 .tabs{gap:8px}.h9 .tabs span{font-size:12px;display:block}.h9 .tabs b{display:block}.h9 .in{bottom:20vh}}
 @media(prefers-reduced-motion:reduce){.h9 *{animation:none!important;transition:none!important}.h9 .h span i{transform:none}}
 </style>'''
     _hs = ''
     for k, (img, pos, en, l1, l2, cap, tab, href, alt) in enumerate(_H9):
         tag = 'h1' if k == 0 else 'p'
-        _hs += (f'<div class="hs{" on" if k == 0 else ""}"><div class="bgi" role="img" aria-label="{alt}" style="background-image:url({img});background-position:{pos}"></div>'
+        if pos == 'fit':  # 두목 12-26: 캔틸레버는 어닝 전체가 다 보이게(자르지 않음, 확대 없음), 남는 곳은 같은 사진 흐림
+            _bg = f'<div class="bgi" style="background-image:url({img[:-4]}bg.jpg)"></div><img class="fg" src="{img}" alt="{alt}">'
+        else:
+            _bg = f'<div class="bgi" role="img" aria-label="{alt}" style="background-image:url({img});background-position:{pos}"></div>'
+        _hs += (f'<div class="hs{" on" if k == 0 else ""}{" fit" if pos == "fit" else ""}">{_bg}'
                 f'<div class="in"><small>SKYAWNING · {en}</small><{tag} class="h"><span><i>{l1}</i></span><span><i>{l2}</i></span></{tag}>'
                 f'<p class="cap">{cap}<a href="{href}">자세히 보기</a></p></div></div>')
     _tb = ''.join(f'<button type="button"{" class=\"on\"" if k == 0 else ""} aria-label="{t[6]}"><i></i><b>0{k+1}</b><span>{t[6]}</span></button>' for k, t in enumerate(_H9))
