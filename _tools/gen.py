@@ -429,6 +429,7 @@ extra_css = """
 .cphotos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}.cphotos img:first-child{grid-column:1/-1;aspect-ratio:16/9}
 @media(max-width:600px){.cphotos{grid-template-columns:1fr}}
 .hero .slide video{width:100%;height:100%;object-fit:cover;display:block}.rv-on .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.rv-on .rv.in{opacity:1;transform:none}a.case{color:inherit;text-decoration:none;display:block}
+.vpair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:34px 0 0}.vcol{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px}.vcol.ai{background:#fffaf0;border-color:#f1dfb8}.vcol b{display:block;font-size:19px;margin:10px 0 12px}.vcol video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#000;display:block}.vcol p{font-size:14px;color:#5c6b78;margin:10px 0 0;line-height:1.6}@media(max-width:800px){.vpair{grid-template-columns:1fr;gap:16px}.vcol{padding:14px}}
 .msec .cphotos img:nth-child(even):last-child{grid-column:1/-1;aspect-ratio:16/9}.msec{margin:44px 0 0}.mhead{margin:0 0 18px}.mhead h2{font-size:26px;margin:8px 0 6px}.mhead p{color:#5c6b78;font-size:15.5px;margin:0}
 .mtag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.02em;padding:5px 12px;border-radius:99px}.mtag.real{background:#e6eef8;color:#08397C}.mtag.aitag{background:#fff2d6;color:#8a5a00}
 .msec.ai{background:#f6f8fb;border:1px solid var(--line);border-radius:8px;padding:28px}.aivid{margin:0}.aivid video{width:100%;border-radius:6px;background:#000;display:block}.aivid figcaption{font-size:14px;color:#5c6b78;margin-top:10px;line-height:1.6}
@@ -467,12 +468,14 @@ for c in CASES:
     _aivid = ''
     _media = f'{vids}<div class="cphotos">{photos}</div>'
     if os.path.exists(os.path.join(OUT, f'img/cases/{c["slug"]}/ai_video.mp4')):
-        # 두목 12-26 "실제 시공 사진이랑 지금 영상이랑": 실제 촬영 / AI 연출을 칸으로 나눠 구분. 되돌리기: 이 블록 지우면 예전 배치
-        _media = (f'<div class="msec"><div class="mhead"><span class="mtag real">실제 촬영</span><h2>실제 시공 현장</h2><p>스페이스D가 시공한 현장을 그대로 찍은 영상과 사진입니다.</p></div>'
-                  f'{vids}<div class="cphotos">{photos}</div></div>')
-        _aivid = (f'<div class="msec ai"><div class="mhead"><span class="mtag aitag">AI 연출</span><h2>이 공간, 이렇게 쓰여요</h2><p>실제 시공한 이 공간이 손님들에게 어떻게 쓰이는지 AI로 연출한 영상입니다.</p></div>'
-                  f'<figure class="aivid"><video src="img/cases/{c["slug"]}/ai_video.mp4" poster="img/cases/{c["slug"]}/ai_video.jpg" controls playsinline preload="none"></video>'
-                  f'<figcaption>※ 이 공간의 활용 모습을 AI로 연출했습니다. 위의 영상과 사진은 실제 시공 현장입니다.</figcaption></figure></div>')
+        # 두목 12-26 "윗쪽에 실제 영상과 AI 영상을 나란히": 위 = 영상 두 개 나란히(실제 촬영 | AI 연출), 아래 = 실제 사진. 휴대폰은 위아래
+        _rv = c.get('videos', [])
+        _real = (f'<div class="vcol"><span class="mtag real">실제 촬영</span><b>실제 시공 영상</b><video src="img/cases/{c["slug"]}/{_rv[0]}" poster="img/cases/{c["slug"]}/{_rv[0][:-4]}.jpg" controls playsinline preload="none"></video>'
+                 f'<p>스페이스D가 시공한 현장을 그대로 찍은 영상입니다.</p></div>') if _rv else ''
+        _ai = (f'<div class="vcol ai"><span class="mtag aitag">AI 연출</span><b>이 공간, 이렇게 쓰여요</b><video src="img/cases/{c["slug"]}/ai_video.mp4" poster="img/cases/{c["slug"]}/ai_video.jpg" controls playsinline preload="none"></video>'
+               f'<p>※ 이 공간의 활용 모습을 AI로 연출했습니다. 실제 시공 모습은 옆 영상과 아래 사진에서 볼 수 있습니다.</p></div>')
+        _media = (f'<div class="vpair">{_real}{_ai}</div>'
+                  f'<div class="msec"><div class="mhead"><span class="mtag real">실제 촬영</span><h2>실제 시공 사진</h2><p>스페이스D가 시공한 현장을 그대로 찍은 사진입니다.</p></div><div class="cphotos">{photos}</div></div>')
     spec = f'<div><small>제품</small><b>{c["type"]}</b></div><div><small>현장</small><b>{c["place"]}</b></div><div><small>크기</small><b>{c["size"] or "현장 맞춤"}</b></div>'
     import cases_body as _cb
     _paras = ''.join(f'<p>{t}</p>' for t in _cb.BODY.get(c['slug'], []))
