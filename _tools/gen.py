@@ -454,6 +454,10 @@ for c in CASES:
     fn = f'case-{c["slug"]}.html'
     photos = ''.join(f'<img src="img/cases/{c["slug"]}/{k:02d}.jpg" alt="{c["name"]} {c["type"]} 시공 사진 {k} ({c["place"]}) - 스페이스D 스카이어닝" loading="{"eager" if k==1 else "lazy"}">' for k in range(1, c['n']+1))
     vids = ''.join(f'<video src="img/cases/{c["slug"]}/{v}" poster="img/cases/{c["slug"]}/{v[:-4]}.jpg" controls playsinline preload="none" style="width:100%;border-radius:6px;margin:0 0 18px;background:#000"></video>' for v in c.get('videos', []))
+    # 두목 12-26: 실제 시공 사진 + 'AI로 연출한 활용 모습' 영상(있을 때만). 파일 img/cases/<slug>/ai_video.mp4(+ai_video.jpg), 두목 OK 후에만 넣기
+    if os.path.exists(os.path.join(OUT, f'img/cases/{c["slug"]}/ai_video.mp4')):
+        vids += (f'<figure class="aivid" style="margin:8px 0 22px"><video src="img/cases/{c["slug"]}/ai_video.mp4" poster="img/cases/{c["slug"]}/ai_video.jpg" controls playsinline preload="none" style="width:100%;border-radius:6px;background:#000"></video>'
+                 f'<figcaption style="font-size:14px;color:#5c6b78;margin-top:8px">이 공간의 활용 모습을 AI로 연출했습니다. 위 사진은 실제 시공 사진입니다.</figcaption></figure>')
     spec = f'<div><small>제품</small><b>{c["type"]}</b></div><div><small>현장</small><b>{c["place"]}</b></div><div><small>크기</small><b>{c["size"] or "현장 맞춤"}</b></div>'
     import cases_body as _cb
     _paras = ''.join(f'<p>{t}</p>' for t in _cb.BODY.get(c['slug'], []))
