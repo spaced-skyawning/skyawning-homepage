@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /gbp/
 Allow: /
 
 Sitemap: https://skyawning-korea.com/sitemap.xml
