@@ -56,7 +56,7 @@ css = (base + extra).replace('.note{', '.note-x{')
 open(OUT + 'style.css', 'w').write(css)
 
 NAV = [('about.html', '회사소개'), ('skyawning.html', '스카이어닝'), ('pergola.html', '시스템 파고라'),
-       ('projects.html', '시공실적'), ('contact.html', '상담문의')]
+       ('projects.html', '시공실적'), ('guide.html', '가이드'), ('contact.html', '상담문의')]
 LOGO = '''<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#fff"/><path d="M8 17 L20 9 L32 17" fill="none" stroke="#3a9bff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 20h18M11 25h18M11 30h18" stroke="#0a1a3f" stroke-width="2.6" stroke-linecap="round"/></svg>'''
 
 ORG = {
@@ -458,8 +458,55 @@ page('thanks.html', '견적문의 접수 완료 | 스페이스D', '견적문의�
 _t = open(OUT + 'thanks.html', encoding='utf-8').read().replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1)
 open(OUT + 'thanks.html', 'w', encoding='utf-8').write(_t)
 
+# ---------- 스카이어닝 가이드 (구글 검색용 안내 글, 구글 노출 스레드 관리) ----------
+from guides_data import GUIDES
+open(OUT + 'style.css', 'a').write("""
+.gdoc{max-width:820px}.gdoc h2{font-size:clamp(22px,2.6vw,28px);margin:44px 0 14px;color:var(--navy)}.gdoc p{font-size:17px;line-height:1.9;color:#333;margin:0 0 14px}.gdoc a{color:#0a63c9;text-decoration:underline}
+.gdoc .glead{font-size:19px;color:#222;border-left:4px solid var(--sky);padding-left:16px}
+.glist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}.glist a{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.glist img{width:100%;aspect-ratio:16/9;object-fit:cover}.glist b{display:block;font-size:20px;padding:16px 18px 4px;color:var(--navy)}.glist span{display:block;color:var(--mute);font-size:15px;padding:0 18px 18px}
+@media(max-width:700px){.glist{grid-template-columns:1fr}}
+""")
+_cmap = {c['slug']: c for c in CASES}
+for g in GUIDES:
+    fn = f'guide-{g["slug"]}.html'
+    secs = ''.join(f'<h2>{h}</h2>' + ''.join(f'<p>{t}</p>' for t in ps) for h, ps in g['sections'])
+    gfaq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in g['faq'])
+    rel = ''.join(card(_cmap[k]) for k in g['cases'] if k in _cmap)
+    more = ''.join(f'<a href="guide-{o["slug"]}.html"><img src="{o["img"]}" alt="{o["h1"]}" loading="lazy"><b>{o["h1"]}</b><span>{o["desc"][:60]}…</span></a>' for o in GUIDES if o['slug'] != g['slug'])[:100000]
+    body = sub('Sky Awning Guide', g['h1'], g['desc'][:80] + ('…' if len(g['desc']) > 80 else ''), g['img'], '<a href="guide.html">스카이어닝 가이드</a> › ' + g['h1']) + f'''
+<section><div class="wrap">
+  <article class="gdoc"><p class="glead">{g["lead"]}</p>{secs}</article>
+  <div class="cta-row"><a class="btn n" href="contact.html">우리 공간 상담받기</a><a class="btn l" href="tel:16683034">전화 {TEL}</a></div>
+</div></section>
+<section style="background:var(--soft)"><div class="wrap">
+  <p class="en">Projects</p><h2>관련 시공사례</h2><div class="cgrid">{rel}</div>
+</div></section>
+<section><div class="wrap">
+  <p class="en">FAQ</p><h2>자주 묻는 질문</h2><div class="faq">{gfaq}</div>
+  <h2 style="margin-top:56px">다른 스카이어닝 가이드</h2><div class="glist">{more}</div>
+</div></section>'''
+    lds = [{"@context": "https://schema.org", "@type": "Article", "headline": g['h1'], "description": g['desc'],
+            "image": SITE + '/' + g['img'], "author": {"@type": "Organization", "name": "스페이스D"},
+            "publisher": {"@type": "Organization", "name": "스페이스D", "url": SITE + "/"}, "mainEntityOfPage": SITE + '/' + fn,
+            "datePublished": "2026-12-26"},
+           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g['faq']]},
+           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "스카이어닝 가이드", "item": SITE + "/guide.html"},
+            {"@type": "ListItem", "position": 3, "name": g['h1'], "item": SITE + "/" + fn}]}]
+    page(fn, g['title'], g['desc'], body, ld=lds, img=g['img'])
+_gl = ''.join(f'<a href="guide-{g["slug"]}.html"><img src="{g["img"]}" alt="{g["h1"]}" loading="lazy"><b>{g["h1"]}</b><span>{g["desc"][:70]}…</span></a>' for g in GUIDES)
+body = sub('Sky Awning Guide', '스카이어닝 가이드', '스카이어닝을 알아볼 때 많이 묻는 것들을 시공 현장 경험으로 정리했습니다.', 'img/nh_sea.jpg', '스카이어닝 가이드') + f'''
+<section><div class="wrap"><p class="en">Guide</p><h2>스카이어닝, 이것부터 알아보세요</h2>
+<p class="lead">종류, 시스템 파고라와의 차이, 설치 전 확인할 것, 견적이 달라지는 이유까지. 2026년 현재 시공 현장 2,000곳 돌파, 스페이스D가 정리했습니다.</p>
+<div class="glist">{_gl}</div></div></section>'''
+page('guide.html', '스카이어닝 가이드 | 종류·차이·설치 전 확인·견적 - 스페이스D',
+     '스카이어닝 종류, 시스템 파고라와 차이, 설치 전 확인할 것(불법 여부), 견적이 달라지는 이유, 접이식 어닝과 차이를 정리한 스페이스D 스카이어닝 가이드.',
+     body, img='img/nh_sea.jpg')
 # ---------- sitemap / robots ----------
-pages = ['', 'skyawning.html', 'pergola.html', 'projects.html', 'about.html', 'contact.html'] + [f'case-{c["slug"]}.html' for c in CASES]
+pages = ['', 'skyawning.html', 'pergola.html', 'projects.html', 'about.html', 'contact.html', 'guide.html'] + [f'guide-{g["slug"]}.html' for g in GUIDES] + [f'case-{c["slug"]}.html' for c in CASES]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
      ''.join(f'  <url><loc>{SITE}/{p}</loc><lastmod>2026-12-17</lastmod></url>\n' for p in pages) + '</urlset>\n'
 open(OUT + 'sitemap.xml', 'w').write(sm)
