@@ -431,6 +431,7 @@ extra_css = """
 .hero .slide video{width:100%;height:100%;object-fit:cover;display:block}.rv-on .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.rv-on .rv.in{opacity:1;transform:none}a.case{color:inherit;text-decoration:none;display:block}
 .vpair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:34px 0 0}.vcol{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px}.vcol.ai{background:#fffaf0;border-color:#f1dfb8}.vcol b{display:block;font-size:19px;margin:10px 0 12px}.vcol video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#000;display:block}.vcol p{font-size:14px;color:#5c6b78;margin:10px 0 0;line-height:1.6}@media(max-width:800px){.vpair{grid-template-columns:1fr;gap:16px}.vcol{padding:14px}}
 .msec .cphotos img:nth-child(even):last-child{grid-column:1/-1;aspect-ratio:16/9}.msec{margin:44px 0 0}.mhead{margin:0 0 18px}.mhead h2{font-size:26px;margin:8px 0 6px}.mhead p{color:#5c6b78;font-size:15.5px;margin:0}
+.ytlink{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:#c4302b;text-decoration:none}.ytlink:hover{text-decoration:underline}
 .mtag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.02em;padding:5px 12px;border-radius:99px}.mtag.real{background:#e6eef8;color:#08397C}.mtag.aitag{background:#fff2d6;color:#8a5a00}
 .msec.ai{background:#f6f8fb;border:1px solid var(--line);border-radius:8px;padding:28px}.aivid{margin:0}.aivid video{width:100%;border-radius:6px;background:#000;display:block}.aivid figcaption{font-size:14px;color:#5c6b78;margin-top:10px;line-height:1.6}
 @media(max-width:600px){.msec.ai{padding:18px 14px}.mhead h2{font-size:22px}}
@@ -457,6 +458,7 @@ page('projects.html', '스카이어닝 시공사례 | 리조트·여객선 대�
      body, script=tabjs, img='img/cases/ulleung-cruise/01.jpg')
 
 # 12-26 두목 "필요한 건 바로 적용": 시공사례 화면에서 내릴 때 사진·글이 부드럽게 올라옴(움직임 줄이기 설정이면 안 움직임). 되돌리기: _CASE_RV = ''
+_AI_YT = {"namhae-solbeach": "mzrPMe7BcnY"}  # AI 연출 영상 유튜브 주소
 _CASE_RV = """<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
 var el=[].slice.call(document.querySelectorAll('.cphotos img,.aivid,.cstory,.crel a,.mhead'));document.documentElement.classList.add('rv-on');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -30px 0px'});
@@ -474,7 +476,9 @@ for c in CASES:
         _real = (f'<div class="vcol"><span class="mtag real">실제 촬영</span><b>실제 시공 영상</b><video src="img/cases/{c["slug"]}/{_rv[0]}" poster="img/cases/{c["slug"]}/{_rv[0][:-4]}.jpg" controls playsinline preload="none"></video>'
                  f'<p>스페이스D가 시공한 현장을 그대로 찍은 영상입니다.</p></div>') if _rv else ''
         _ai = (f'<div class="vcol ai"><span class="mtag aitag">AI 연출</span><b>이 공간, 이렇게 쓰여요</b><video src="img/cases/{c["slug"]}/ai_video.mp4" poster="img/cases/{c["slug"]}/ai_video.jpg" controls playsinline preload="none"></video>'
-               f'<p>※ 이 공간의 활용 모습을 AI로 연출했습니다. 실제 시공 모습은 옆 영상과 아래 사진에서 볼 수 있습니다.</p></div>')
+               f'<p>※ 이 공간의 활용 모습을 AI로 연출했습니다. 실제 시공 모습은 옆 영상과 아래 사진에서 볼 수 있습니다.</p>'
+               + (f'<a class="ytlink" href="https://www.youtube.com/watch?v={_AI_YT[c["slug"]]}" target="_blank" rel="noopener">▶ 유튜브에서 크게 보기</a>' if c["slug"] in _AI_YT else '')
+               + '</div>')
         _media = (f'<div class="vpair">{_real}{_ai}</div>'
                   f'<div class="msec"><div class="mhead"><span class="mtag real">실제 촬영</span><h2>실제 시공 사진</h2><p>스페이스D가 시공한 현장을 그대로 찍은 사진입니다.</p></div><div class="cphotos">{photos}</div></div>')
     spec = f'<div><small>제품</small><b>{c["type"]}</b></div><div><small>현장</small><b>{c["place"]}</b></div><div><small>크기</small><b>{c["size"] or "현장 맞춤"}</b></div>'
