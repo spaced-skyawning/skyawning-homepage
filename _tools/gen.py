@@ -185,7 +185,7 @@ script = script.replace("if(!still&&'IntersectionObserver' in window){", """if(!
 # ---- 첫 화면 시안 9(두목 12-26 "9번을 적용해 줘"): 네 현장 큰 사진 슬라이드. 되돌리려면 HERO9 = False ----
 HERO9 = True
 _H9 = [('img/hero9/nh03.jpg', 'center', 'NAMHAE', '바다 앞 41m,', '하늘을 여닫는 지붕', '남해 리조트 해변 테라스 · 기본 양개형 + 파고라 · 약 41m × 19m', '남해 리조트', 'case-namhae-solbeach.html', '남해 리조트 해변 테라스 대형 스카이어닝 지붕'),
-       ('img/hero9/yp03.jpg', 'center', 'YANGYANG', '수영장 옆 26m,', '건물 지붕을 통째로', '양양 리조트 수영장 옆 대형 지붕 · 기본 양개형 · 26m × 19m', '양양 리조트', 'case-yangyang-pool-terrace.html', '양양 리조트 수영장 옆 대형 스카이어닝 지붕'),
+       ('img/hero9/yp03.jpg', 'center', 'YANGYANG', '수영장 옆 26m,', '건물 지붕을 통째로', '양양 더앤리조트 1차 · 기본형(계단식) · 26m × 19m', '양양 리조트', 'case-yangyang-pool-terrace.html', '양양 리조트 수영장 옆 대형 스카이어닝 지붕'),
        ('img/hero9/gw05.jpg', 'center', 'JEONGSEON', '44m 아치 지붕,', '리조트 레스토랑을 덮다', '정선 강원랜드 야외 레스토랑 · 아치 양개형 · 44m × 19.6m', '정선 강원랜드', 'case-gangwonland-bbq.html', '정선 강원랜드 야외 레스토랑 아치 양개형 스카이어닝'),
        ('img/hero9/cant2.jpg', 'fit', 'CHEONGJU', '기둥 없이,', '길게 뻗은 지붕', '청주 공장 하역장 · 캔틸레버형 · 앞 기둥 없음', '청주 공장', 'projects.html', '청주 공장 하역장 캔틸레버형 스카이어닝을 아래에서 올려다본 모습')]
 if HERO9:
