@@ -323,6 +323,10 @@ try{all()}catch(e){console.error(e);S=fresh();all()}ro.observe($('main'));
  b.onclick=()=>{if(talk){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);return how('인터넷 앱에서 열리면 거기서 홈 화면에 아이콘 만들기를 누르세요.')}
   if(ask){ask.prompt();ask=null;return}
   how(ios?'공유 단추(네모에 위쪽 화살표)를 누르고 홈 화면에 추가를 고르세요.':'인터넷 앱의 메뉴(점 세 개나 줄 세 개)를 누르고 홈 화면에 추가를 고르세요.')}}
+// 하루에 몇 번 열렸는지만 센다. 보내는 내용은 비어 있고, 날짜와 횟수만 남는다. 30분 안에 다시 열면 한 번. 신호가 없으면 그냥 넘어간다
+{const K='site-calc-open',count=()=>{try{if(document.hidden||navigator.webdriver||location.hostname!=='skyawning-korea.com'||Date.now()-(+localStorage.getItem(K)||0)<18e5)return;const old=localStorage.getItem(K)||'0';localStorage.setItem(K,Date.now());
+ fetch('https://ezsytgrbpyfvlovntrpw.supabase.co/rest/v1/rpc/calc_open',{method:'POST',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json',apikey:'sb_publishable_7VUMH7z9T0t_0G_uwxwfig_UDwRfbld'},body:'{}'}).then(r=>{if(!r.ok)throw 0}).catch(()=>localStorage.setItem(K,old))}catch{}};
+ count();document.addEventListener('visibilitychange',count)}
 navigator.serviceWorker?.register('sw.js').catch(()=>{});
 }
 </script></body></html>
