@@ -133,6 +133,7 @@ def page(fn, title, desc, body, solid=True, script='', ld=None, img='img/hero.jp
 {FOOT if cta else FOOT[FOOT.index('<footer>'):]}
 {script}
 <a href="http://pf.kakao.com/_CYgxmX/chat" target="_blank" rel="noopener" id="sd-kakao" aria-label="카카오톡 상담" style="position:fixed;right:18px;bottom:90px;z-index:99999;display:flex;align-items:center;gap:8px;background:#fee500;color:#191919;padding:12px 16px;border-radius:30px;box-shadow:0 4px 14px rgba(0,0,0,.25);font:700 15px/1 'Malgun Gothic',sans-serif;text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카톡 상담</a>
+<nav class="mbar" aria-label="바로 상담"><a href="tel:16683034"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.200 2.450.570 3.570a1 1 0 0 1-.250 1z"/></svg>전화</a><a class="k" href="http://pf.kakao.com/_CYgxmX/chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카톡</a><a class="p" href="contact.html#photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 7.200 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.200L15 4zm3 4.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9z"/></svg>사진 보내기</a></nav>
 <!-- Smartlog -->
 <script type="text/javascript">
 var hpt_info={{'_account':'UHPT-12873'}};
@@ -209,9 +210,11 @@ if HERO9:
 .h9 .tabs b{font-size:13px;color:#F2B705;margin-right:8px}.h9 .tabs span{font-size:15px;font-weight:700}
 @keyframes h9fill{to{width:100%}}
 .h9 .hcta{position:absolute;right:5vw;top:50%;z-index:5;background:#fff;color:#0E2233;padding:16px 30px;border-radius:50px;font-weight:700;text-decoration:none}
+.h9 .hask{position:absolute;right:5vw;top:calc(50% + 72px);z-index:5;color:#fff;text-decoration:none;font-size:15px;line-height:1.5;background:#0b1c2bb8;border:1px solid #ffffff59;border-radius:12px;padding:10px 16px}.h9 .hask b{display:block;font-size:17px}.h9 .hask span{display:block}
 .h9 .pause{position:absolute;right:5vw;bottom:calc(6vh + 52px);z-index:5;background:#0004;border:1px solid #fff6;color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer}
-.h9 .hs.fit .bgi{transform:none!important}.h9 .fg{position:absolute;z-index:1;right:4vw;top:100px;width:62vw;height:calc(100vh - 6vh - 164px);object-fit:contain;object-position:right center}.h9:has(.hs.fit.on) .hcta{opacity:0;pointer-events:none}.h9 .hs.fit .in{left:5vw;right:auto;width:28vw;bottom:auto;top:50%;transform:translateY(-50%)}.h9 .hs.fit .h{font-size:clamp(34px,3.6vw,58px)}
-@media(max-width:900px){.h9 .hcta{display:none}.h9 .fg{left:0;right:0;top:72px;bottom:auto;width:100%;height:36vh;object-position:center top}.h9 .hs.fit .in{left:5vw;width:auto;right:5vw;top:auto;bottom:20vh;transform:none}.h9 .pause{bottom:calc(6vh + 120px)}.h9 .tabs{gap:8px}.h9 .tabs span{font-size:12px;display:block}.h9 .tabs b{display:block}.h9 .in{bottom:20vh}}
+.h9 .hs.fit .bgi{transform:none!important}.h9 .fg{position:absolute;z-index:1;right:4vw;top:100px;width:62vw;height:calc(100vh - 6vh - 164px);object-fit:contain;object-position:right center}.h9:has(.hs.fit.on) .hcta,.h9:has(.hs.fit.on) .hask{opacity:0;pointer-events:none}.h9 .hs.fit .in{left:5vw;right:auto;width:28vw;bottom:auto;top:50%;transform:translateY(-50%)}.h9 .hs.fit .h{font-size:clamp(34px,3.6vw,58px)}
+@media(max-width:900px){.h9 .hcta{display:none}.h9 .fg{left:0;right:0;top:72px;bottom:auto;width:100%;height:36vh;object-position:center top}.h9 .hs.fit .in{left:5vw;width:auto;right:5vw;top:auto;bottom:20vh;transform:none}.h9 .pause{bottom:calc(6vh + 120px)}.h9 .tabs{gap:8px}.h9 .tabs span{font-size:12px;display:block}.h9 .tabs b{display:block}.h9 .in{bottom:20vh}
+.h9{height:100svh}.h9 .tabs{bottom:84px}.h9 .hask{left:5vw;right:5vw;top:auto;bottom:170px;text-align:left;font-size:14px}@media(max-width:350px){.h9 .hask{font-size:12.5px;letter-spacing:-.3px}}@media(max-width:900px){.h9:has(.hs.fit.on) .hask{opacity:1;pointer-events:auto}.h9 .in,.h9 .hs.fit .in{bottom:254px}.h9 .pause{bottom:auto;top:92px}}
 @media(prefers-reduced-motion:reduce){.h9 *{animation:none!important;transition:none!important}.h9 .h span i{transform:none}}
 </style>'''
     _hs = ''
@@ -225,7 +228,7 @@ if HERO9:
                 f'<div class="in"><small>SKYAWNING · {en}</small><{tag} class="h"><span><i>{l1}</i></span><span><i>{l2}</i></span></{tag}>'
                 f'<p class="cap">{cap}<a href="{href}">자세히 보기</a></p></div></div>')
     _tb = ''.join(f'<button type="button"{" class=\"on\"" if k == 0 else ""} aria-label="{t[6]}"><i></i><b>0{k+1}</b><span>{t[6]}</span></button>' for k, t in enumerate(_H9))
-    hero = (_h9css + f'<section class="h9" id="top">{_hs}<a class="hcta" href="contact.html">현장 상담 받기 →</a>'
+    hero = (_h9css + f'<section class="h9" id="top">{_hs}<a class="hcta" href="contact.html">현장 상담 받기 →</a><a class="hask" href="contact.html#photo"><b>사진 한 장 보내 주세요</b><span>설치할 곳을 보고 맞는 형태를 알려 드려요</span></a>'
             f'<button type="button" class="pause" id="h9ps" aria-label="멈춤">❚❚</button><div class="tabs" id="h9tb">{_tb}</div></section>'
             '<script>(function(){const hero=document.getElementById("top"),HS=[...hero.querySelectorAll(".hs")],TB=[...document.getElementById("h9tb").children],ps=document.getElementById("h9ps");let hi=0,ht,run=!matchMedia("(prefers-reduced-motion: reduce)").matches;'
             'function hshow(i){hi=i;HS.forEach((h,j)=>h.classList.toggle("on",j==i));TB.forEach((b,j)=>{b.classList.remove("on");void b.offsetWidth;b.classList.toggle("on",j==i)});clearTimeout(ht);if(run)ht=setTimeout(()=>hshow((hi+1)%HS.length),6000)}'
@@ -438,6 +441,17 @@ extra_css = """
 .fb-btn{display:inline-flex;align-items:center;gap:8px;background:#1877F2;color:#fff!important;font-weight:700;font-size:14px;padding:9px 18px;border-radius:22px;text-decoration:none;margin:0 0 10px}.fb-btn span{display:inline-flex;justify-content:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#1877F2;font:900 15px/20px Arial,sans-serif}
 .cstory{max-width:820px;margin:44px 0 10px}.cstory h2{font-size:26px;margin:0 0 16px}.cstory h3{font-size:19px;margin:30px 0 10px}.cstory p{font-size:16.5px;line-height:1.85;color:#333;margin:0 0 14px}.cstory a{color:#08397C;font-weight:700}.crel-h{font-size:22px;margin:56px 0 18px}
 """
+# 두목 12-29: 폰 아래에 전화·카톡·사진 보내기 버튼 (노란 카톡 동그라미는 폰에서 숨김)
+extra_css += '''
+.mbar{display:none}
+@media(max-width:900px){#sd-kakao{display:none!important}
+.mbar{gap:0;position:fixed;left:0;right:0;bottom:0;z-index:99998;display:grid;grid-template-columns:1fr 1fr 1.45fr;background:#0E2233;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px #0003}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:7px;height:60px;color:#fff;font-size:17px;font-weight:700;text-decoration:none;white-space:nowrap}
+.mbar a.k{background:#fee500;color:#191919}.mbar a.p{background:#F2B705;color:#0E2233}
+.mbar svg{width:21px;height:21px;fill:currentColor;flex:none}
+body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}#smtg_logo_div{bottom:64px!important}}
+@media(max-width:350px){.mbar a{font-size:15px;gap:5px}}
+'''
 open(OUT + 'style.css', 'a').write(extra_css)
 
 def card(c):
