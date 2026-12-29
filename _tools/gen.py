@@ -138,7 +138,7 @@ def page(fn, title, desc, body, solid=True, script='', ld=None, img='img/hero.jp
 <script type="text/javascript">
 var hpt_info={{'_account':'UHPT-12873'}};
 </script>
-<style>#smtg_logo_div{{left:1px!important;right:auto!important;top:auto!important;bottom:1px!important;transform:scale(.7);transform-origin:left bottom}}</style>
+<style>#smtg_logo_div{{left:1px!important;right:auto!important;top:auto!important;bottom:1px!important;transform:scale(.7);transform-origin:left bottom}}#smtg_kao_div{{display:none!important}}@media(max-width:900px){{#smtg_logo_div{{display:block!important;position:static!important;transform:none;width:140px;box-sizing:border-box;margin:0 0 4px 4px}}}}</style>
 <script language="javascript" src="//a19.smlog.co.kr/smart.js" charset="utf-8"></script>
 <noscript><img src="//a19.smlog.co.kr/smart_bda.php?_account=12873" style="display:none;width:0;height:0;" border="0"/></noscript>
 </body>
@@ -441,6 +441,7 @@ extra_css = """
 .fb-btn{display:inline-flex;align-items:center;gap:8px;background:#1877F2;color:#fff!important;font-weight:700;font-size:14px;padding:9px 18px;border-radius:22px;text-decoration:none;margin:0 0 10px}.fb-btn span{display:inline-flex;justify-content:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#1877F2;font:900 15px/20px Arial,sans-serif}
 .cstory{max-width:820px;margin:44px 0 10px}.cstory h2{font-size:26px;margin:0 0 16px}.cstory h3{font-size:19px;margin:30px 0 10px}.cstory p{font-size:16.5px;line-height:1.85;color:#333;margin:0 0 14px}.cstory a{color:#08397C;font-weight:700}.crel-h{font-size:22px;margin:56px 0 18px}
 """
+# 두목 12-29: 스마트로그가 따로 띄우는 둥근 TALK 버튼(오픈채팅)은 중복이라 숨기고, 부정클릭방지 표시는 폰에서 맨 아래로
 # 두목 12-29: 폰 아래에 전화·카톡·사진 보내기 버튼 (노란 카톡 동그라미는 폰에서 숨김)
 extra_css += '''
 .mbar{display:none}
@@ -449,7 +450,7 @@ extra_css += '''
 .mbar a{display:flex;align-items:center;justify-content:center;gap:7px;height:60px;color:#fff;font-size:17px;font-weight:700;text-decoration:none;white-space:nowrap}
 .mbar a.k{background:#fee500;color:#191919}.mbar a.p{background:#F2B705;color:#0E2233}
 .mbar svg{width:21px;height:21px;fill:currentColor;flex:none}
-body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}#smtg_logo_div{bottom:64px!important}}
+body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}}
 @media(max-width:350px){.mbar a{font-size:15px;gap:5px}}
 '''
 open(OUT + 'style.css', 'a').write(extra_css)
