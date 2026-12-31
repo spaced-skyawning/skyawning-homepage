@@ -23,6 +23,7 @@ section>#hc{background:none;box-shadow:none;padding:16px 14px;margin:0;display:g
 .two{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}.two [aria-pressed=true]{background:#08397c;color:#fff}.two button{min-height:48px;padding:0 4px;font-size:18px;white-space:nowrap}header .top img{border-radius:9px}#mark{text-align:center;margin:26px 16px;padding:0}#mark img{width:132px;height:auto}
 .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.keys button{font-size:27px;padding:0;min-height:54px;background:#eef2f7;color:#14181f;touch-action:manipulation;user-select:none}.keys button:active{background:#c3d0e4}.keys .op{background:#dbe4f2;color:#08397c}.keys .go{background:linear-gradient(#1a63bd,#08397c);color:#fff}.keys .kr{font-size:20px}
 #bar button{flex:none;white-space:nowrap;padding:0 12px;font-size:17px}@keyframes turn{0%,45%{background:#ffe27a}}#sd.turn input{animation:turn 1.6s}#dpt button{padding:8px 2px;font-size:17px;line-height:1.25;white-space:normal;word-break:keep-all}#dpt svg{display:block;width:76px;height:38px;margin:0 auto 6px}
+#sd .post{position:absolute;width:52px;height:52px;min-height:0;padding:0;background:none;color:#14181f;font-size:19px;line-height:52px;border-radius:12px}#sd .post:active{background:#1a63bd33}#s1 span{color:#7a3fb5}
 #pad{position:fixed;left:0;right:0;bottom:0;z-index:4;background:#fff;border-top:2px solid #aab4c2;padding:6px}
 body.typing main{padding-bottom:280px}
 #ce{min-height:40px;font-size:24px;font-weight:700;text-align:right;overflow-wrap:anywhere;color:var(--sub)}#cr{font-size:44px;line-height:1.15;min-height:52px;font-weight:800;text-align:right;color:var(--red);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}#cr.warn{font-size:22px}
@@ -83,6 +84,7 @@ header{padding-top:env(safe-area-inset-top)}
 <div id="dp" hidden><h2>모서리 기둥 (각관)</h2><div class="two" id="dps" style="grid-template-columns:repeat(3,1fr);margin-top:0"></div>
 <div class="grid" id="dpf"><label for="dpa">기둥 가로 (mm)<input id="dpa" inputmode="decimal" autocomplete="off"></label><label for="dpb">기둥 세로 (mm)<input id="dpb" inputmode="decimal" autocomplete="off"></label></div>
 <div id="dpr"><h2>어디서 잰 치수예요?</h2><p class="small" style="margin:-4px 0 8px;word-break:keep-all">잰 곳을 먼저 고르고 숫자를 적으세요. 나중에 고르면 숫자가 따라 바뀌어요.</p><div class="two" id="dpt" style="grid-template-columns:repeat(3,1fr);margin-top:0"></div></div></div>
+<div id="dpo" hidden><h2>기둥 방향</h2><p class="small" style="margin:-4px 0 8px;word-break:keep-all">아래 그림에서 기둥을 누르면 그 기둥만 돌아가요.</p><div class="two" style="margin-top:0"><button>모두 가로로</button><button>모두 세로로</button></div><p class="warn" id="dpw" style="margin:10px 0 0;word-break:keep-all"></p></div>
 <div id="sd"></div>
 <div class="keys" id="pad" hidden></div>
 <div class="sum" aria-live="polite"><dl id="so"></dl></div>
@@ -207,6 +209,14 @@ const REF={out:['각관까지 전체',2,'전체','바깥'],mid:['각관 중심�
 const refPic=n=>{const a=[18,11,4][n],b=72-a;return`<svg viewBox="0 0 72 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h14v14H4zM54 4h14v14H54z" fill="#ffc83d"/><path d="M${a} ${n===1?11:20}V34M${b} ${n===1?11:20}V34M${a} 29H${b}M${a+5} 25l-5 4 5 4M${b-5} 25l5 4-5 4"/></svg>`};
 // 모서리 기둥 크기. 없으면 null, 적은 값이 틀리면 false
 const corner=()=>{const p=S.sh.post;if(!p.s)return null;if(p.s!=='x')return{a:+p.s,b:+p.s};const a=num(p.a),b=num(p.b);return a&&b?{a,b}:false};
+const SPOT=['왼쪽 위','오른쪽 위','왼쪽 아래','오른쪽 아래'],rot=()=>/^[01]{4}$/.test(S.sh.post.r)?S.sh.post.r:'0000';
+const posts=()=>{const p=corner()||{a:0,b:0};return[...rot()].map(x=>x==='1'?{w:p.b,h:p.a}:{w:p.a,h:p.b})};
+// n = 기둥을 얼마나 빼고 재나: 바깥 0, 중심 0.5, 안쪽 1
+const cutOf=ref=>1-REF[ref][1]/2;
+// 바깥 크기 W×H를 n 자리에서 잰 치수. a = 아래 가로, b = 오른쪽 세로, c = ↗ 대각선(그림의 빨간 선), top·left·d는 맞은편
+const view=(W,H,n)=>{const[p,q,u,v]=posts();return{a:W-n*(u.w+v.w),b:H-n*(q.h+v.h),c:Math.hypot(W-n*(u.w+q.w),H-n*(u.h+q.h)),top:W-n*(p.w+q.w),left:H-n*(p.h+u.h),d:Math.hypot(W-n*(p.w+v.w),H-n*(p.h+v.h))}};
+const outer=(v,n)=>{const[,q,u,z]=posts();return[v.a+n*(u.w+z.w),v.b+n*(q.h+z.h)]};
+const same=(x,y)=>Math.abs(x-y)<.05,refCut=()=>S.sh.post.s?cutOf(S.sh.post.ref):0;
 const kd=()=>'rect';
 // 직각이라서 가로² + 세로² = 대각선²
 function right(v){let{a,b,c}=v;if(a!=null&&b!=null);else if(a!=null)b=c>a?Math.sqrt(c*c-a*a):NaN;else a=c>b?Math.sqrt(c*c-b*b):NaN;
@@ -216,9 +226,12 @@ const area=a=>a<1e4?fmt(a/100,2)+' cm²':fmt(a/1e6,3)+' m²',mm=a=>fmt(a)+' mm';
 const SH={
  rect:{n:'사각형',i:'M3 7H27V23H3zM3 23L27 7',get f(){const w=corner()?REF[S.sh.post.ref]:0;return{a:w?w[2]+' 가로':'가로',b:w?w[2]+' 세로':'세로',c:w?w[3]+' 대각선':'대각선'}},k:2,d:{a:'4000',b:'3000'},
   // 모서리 기둥이 있으면 가로·세로·대각선 모두 고른 자리(바깥, 중심, 안쪽)끼리 잰 길이. q = 거기서 기둥 사이를 구할 때 뺄 기둥 개수
-  go:v=>{const p=corner(),q=p?REF[S.sh.post.ref][1]:0;return right(v).filter(x=>!p||x.a>q*p.a&&x.b>q*p.b)},
-  out:v=>{const p=corner();if(!p)return[['대각선',mm(v.c)],['넓이',area(v.a*v.b)],['둘레',mm(2*(v.a+v.b))]];const q=REF[S.sh.post.ref],x=v.a-q[1]*p.a,y=v.b-q[1]*p.b;
-   const d=n=>mm(Math.hypot(x+n*p.a,y+n*p.b));return[['안쪽 대각선',d(0)],['중심 대각선',d(1)],['바깥 대각선',d(2)],['각관 사이 가로',mm(x)],['각관 사이 세로',mm(y)],['모서리 기둥',`${fmt(p.a)}×${fmt(p.b)}`],['가로, 세로 잰 곳',q[0]]]}}};
+  go:v=>{const n=refCut(),[,q,u,z]=posts(),ox=n*(z.w-q.w),oy=n*(z.h-u.h),w={};if(v.a!=null)w.a=v.a+ox;if(v.b!=null)w.b=v.b+oy;if(v.c!=null)w.c=v.c;if(w.a<=0||w.b<=0)return[];
+   return right(w).map(x=>({a:v.a??x.a-ox,b:v.b??x.b-oy,c:x.c})).filter(x=>{const i=view(...outer(x,n),1);return i.a>0&&i.b>0&&i.top>0&&i.left>0})},
+  out:v=>{const p=corner();if(!p)return[['대각선',mm(v.c)],['넓이',area(v.a*v.b)],['둘레',mm(2*(v.a+v.b))]];const[W,H]=outer(v,refCut()),i=view(W,H,1),m=view(W,H,.5);
+   const two=(t,x,y,p,q)=>same(x,y)?[[t,mm(x)]]:[[t+p,mm(x)],[t+q,mm(y)]],R=' ↗ (빨간 선)',U=' ↘ (보라 선)';
+   const wide=posts().map(x=>x.w>x.h),up=SPOT.filter((x,j)=>!wide[j]),dir=p.a===p.b?[]:[['기둥 방향',up.length===0?'모두 가로로':up.length===4?'모두 세로로':'세로로 선 기둥: '+up.join(', ')]];
+   return[...two('안쪽 대각선',i.c,i.d,R,U),...two('중심 대각선',m.c,m.d,R,U),['바깥 대각선',mm(Math.hypot(W,H))],...two('각관 사이 가로',i.a,i.top,' 아래',' 위'),...two('각관 사이 세로',i.b,i.left,' 오른쪽',' 왼쪽'),['모서리 기둥',`${fmt(p.a)}×${fmt(p.b)}`],...dir,['가로, 세로 잰 곳',REF[S.sh.post.ref][0]]]}}};
 // 적은 칸 = [칸, 보이는 글, 정확한 값, 처음 적은 글]. 뒤의 둘은 잰 곳을 바꿔 숫자가 바뀌었을 때만 있다
 const known=()=>S.sh.v[kd()]??=Object.entries(SH[kd()].d);
 function solve(){const k=SH[kd()],o=known(),v={};let err='';
@@ -229,31 +242,40 @@ const many=['','한','두','세','네'];
 function shapeShow(typing){const k=SH[kd()],o=known(),r=solve(),names=Object.keys(k.f);save();
  for(const f of names){const e=$('#s_'+f),i=o.find(x=>x[0]===f);e.classList.toggle('know',!!i);if(f!==typing)e.value=i?i[1]:!r.v?'':fmt(r.v[f])}
  $('#sm').textContent=r.err&&r.err!=='wait'?r.err:names.length>k.k?`아는 값 ${many[k.k]} 개를 적으면 나머지가 빨간색으로 나와요.`:'값을 모두 적으면 아래에 답이 나와요.';$('#sm').className=r.err&&r.err!=='wait'?'warn':'';
- $('#so').innerHTML=r.v?k.out(r.v).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join(''):'<dt>값을 더 적어 주세요.</dt>';$('#s1').textContent=r.v?k.f.c+' '+mm(r.v.c):'';if(r.v)ratio=r.v.a/r.v.b;shapeDraw()}
+ $('#so').innerHTML=r.v?k.out(r.v).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join(''):'<dt>값을 더 적어 주세요.</dt>';const e=r.v&&outer(r.v,refCut()),w=r.v&&view(...e,refCut()),i=r.v&&view(...e,1);
+ $('#s1').innerHTML=!r.v?'':same(w.c,w.d)?k.f.c+' '+mm(r.v.c):`${k.f.c} ${fmt(r.v.c)} <span>/ ${fmt(w.d)} mm</span>`;
+ $('#dpw').textContent=r.v&&!same(i.c,i.d)?'기둥 방향이 서로 달라서 두 안쪽 대각선 길이가 달라요.':r.v&&!(same(i.a,i.top)&&same(i.b,i.left))?'기둥 방향이 서로 달라서 마주 보는 기둥 사이 거리가 달라요.':'';
+ if(r.v)ratio=e[0]/e[1];shapeDraw()}
 // 그림 위 칸은 늘 같은 자리라 적는 동안 칸이 움직이지 않는다. 네모만 적은 가로·세로 비율대로 바뀐다. 너무 길쭉하면 칸과 겹치지 않게 96에서 멈춘다
 // at = 칸의 왼쪽·위, p = 굵은 선, q = 점선, z = 이어 주는 선
 let ratio=4/3;
 const fit=(w,h,cy)=>{const x=Math.max(96,Math.min(w,h*ratio)),y=Math.max(96,Math.min(h,w/ratio)),i=Math.round;return[i(120-x/2),i(cy-y/2),i(120+x/2),i(cy+y/2)]};
 const PIC={get rect(){const[l,t,r,b]=fit(220,200,150),p=`M${l} ${t}H${r}V${b}H${l}z`;return{at:{a:[70,262],b:[240,118],c:[70,112]},p,r:`M${l} ${b}L${r} ${t}`}}};
 // 모서리 기둥이 있을 때 그림: 빨간 선이 대각선, 파란 선이 가로·세로를 잰 자리
-function cornerPic(){const g=26,n=REF[S.sh.post.ref][1],k=n===2?0:n===1?g/2:g,[l,t,r,b]=fit(212,188,138),x0=l+k,x1=r-k,y0=t+k,y1=b-k,box=(x,y)=>`M${x} ${y}h${g}v${g}h${-g}z`;
- return{at:{a:[70,256],b:[240,106],c:[70,94]},f:`M${l} ${t}H${r}V${b}H${l}z`,q:`M${l+g} ${t}H${r-g}M${l+g} ${b}H${r-g}M${l} ${t+g}V${b-g}M${r} ${t+g}V${b-g}`,p:box(l,t)+box(r-g,t)+box(l,b-g)+box(r-g,b-g),pf:'#ffc83d',r:`M${x0} ${y1}L${x1} ${y0}`,dots:[[x0,y1],[x1,y0]],
-  z:`M${x0} 246H${x1}M${x0} ${y1}V251M${x1} ${y1}V251M235 ${y0}V${y1}M${x1} ${y0}H240M${x1} ${y1}H240`,H:330}}
+function cornerPic(){const n=refCut(),P=posts(),[l,t,r,b]=fit(212,188,138),big=Math.max(P[0].w,P[0].h),px=x=>P[0].w===P[0].h?26:Math.round(Math.max(15,34*x/big)),[p,q,u,z]=P.map(o=>[px(o.w),px(o.h)]);
+ const box=(x,y,[w,h])=>`M${x} ${y}h${w}v${h}h${-w}z`,rx=l+n*u[0],ry=b-n*u[1],sx=r-n*q[0],sy=t+n*q[1],zx=r-n*z[0],zy=b-n*z[1],px0=l+n*p[0],py0=t+n*p[1],at=[[l,t,p],[r-q[0],t,q],[l,b-u[1],u],[r-z[0],b-z[1],z]];
+ const W=view(1e4*ratio,1e4,n),two=!same(W.c,W.d);
+ return{at:{a:[70,256],b:[240,106],c:[70,94]},post:at.map(([x,y,[w,h]])=>[x+w/2,y+h/2]),f:`M${l} ${t}H${r}V${b}H${l}z`,q:`M${l+p[0]} ${t}H${r-q[0]}M${l+u[0]} ${b}H${r-z[0]}M${l} ${t+p[1]}V${b-u[1]}M${r} ${t+q[1]}V${b-z[1]}`,p:at.map(x=>box(...x)).join(''),pf:'#ffc83d',r:`M${rx} ${ry}L${sx} ${sy}`,r2:two?`M${px0} ${py0}L${zx} ${zy}`:'',dots:[[rx,ry],[sx,sy]],
+  z:`M${rx} 246H${zx}M${rx} ${ry}V251M${zx} ${zy}V251M235 ${sy}V${zy}M${sx} ${sy}H240M${zx} ${zy}H240`,H:330}}
 const pic=()=>S.sh.post.s?cornerPic():PIC.rect;
-function shapeDraw(){const P=pic();$('#sd svg').innerHTML=`${body(P)}<path d="${P.q||''}" stroke-width="2" stroke-dasharray="6 5"/><path d="${P.z||''}" stroke="#0a66b7" stroke-width="2"/><path d="${P.r}" stroke="#d3202b" stroke-width="5" stroke-linecap="round"/><path d="${P.r}" stroke="#ff9a9f" stroke-width="1.5"/>${(P.dots||[]).map(([x,y])=>BALL(x,y,6)).join('')}`}
+function shapeDraw(){const P=pic();$('#sd svg').innerHTML=`${body(P)}<path d="${P.q||''}" stroke-width="2" stroke-dasharray="6 5"/><path d="${P.z||''}" stroke="#0a66b7" stroke-width="2"/><path d="${P.r2||''}" stroke="#7a3fb5" stroke-width="3" stroke-dasharray="9 5"/><path d="${P.r}" stroke="#d3202b" stroke-width="5" stroke-linecap="round"/><path d="${P.r}" stroke="#ff9a9f" stroke-width="1.5"/>${(P.dots||[]).map(([x,y])=>BALL(x,y,6)).join('')}`;
+ // 직사각형 기둥일 때만 돌리는 단추를 기둥 위에 놓는다. 손가락으로 누르기 쉽게 기둥보다 크다
+ const c=corner(),on=!!(c&&c.a!==c.b);$('#dpo').hidden=!on;$('#sd').querySelectorAll('.post').forEach((e,i)=>{e.hidden=!on;if(on){const[x,y]=P.post[i];e.style.left=x-26+'px';e.style.top=y-26+'px'}})}
+const spin=r=>{S.sh.post.r=r;shapeShow()};
 const body=P=>P.pf?`<path d="${P.f}" fill="#e6ebf2" stroke="none"/>`+ext(P.p,7,7,'gold',2,'#ffcf4d'):ext(P.p,7,7,'steel',2.5);
 function cornerBuild(on){const p=S.sh.post;$('#dp').hidden=!on;if(!on)return;$('#dpf').hidden=p.s!=='x';$('#dpr').hidden=!p.s;
  const put=(box,list,now,set)=>$(box).replaceChildren(...list.map(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',v===now);b.onclick=()=>{set(v);shapeBuild();if(v==='x')$('#dpa').focus()};return b}));
- put('#dps',[['','없음'],['50','50×50'],['75','75×75'],['100','100×100'],['125','125×125'],['x','직접 적기']],p.s,v=>p.s=v);put('#dpt',Object.entries(REF).map(([v,x])=>[v,x[0]]),p.ref,turn);
+ put('#dps',[['','없음'],['50','50×50'],['75','75×75'],['100','100×100'],['125','125×125'],['x','직접 적기']],p.s,v=>{p.s=v;p.r='0000'});put('#dpt',Object.entries(REF).map(([v,x])=>[v,x[0]]),p.ref,turn);
  Object.values(REF).forEach((x,i)=>$('#dpt').children[i].insertAdjacentHTML('afterbegin',refPic(x[1])));
  for(const f of['a','b']){const e=$('#dp'+f);e.value=p[f];e.oninput=()=>{p[f]=e.value;shapeShow()}}}
 // 잰 곳을 바꾸면 틀은 그대로 두고 숫자만 그 자리에서 잰 치수로. 적은 숫자를 그대로 쓰고 싶으면 알림에서 고른다
-function turn(v){const p=S.sh.post,d=REF[v][1]-REF[p.ref][1],c=corner(),r=solve(),was=JSON.stringify(known());p.ref=v;if(!d||!c)return;
- const n={};if(r.v){n.a=r.v.a+d*c.a;n.b=r.v.b+d*c.b;n.c=Math.hypot(n.a,n.b)}else if(r.err==='wait')for(const[f,t,x]of known())if(f!=='c')n[f]=(x??num(t))+d*c[f];
- const o=known().map(e=>{const[f,t,x,first=t]=e;if(!(n[f]>0))return e;return Math.abs(num(first)-n[f])<1e-6?[f,first]:[f,fmt(n[f]),n[f],first]});if(JSON.stringify(o)===was)return;S.sh.v[kd()]=o;
+function turn(v){const p=S.sh.post,m=cutOf(p.ref),n=cutOf(v),c=corner(),r=solve(),was=JSON.stringify(known());p.ref=v;if(m===n||!c)return;
+ const N={};if(r.v)Object.assign(N,view(...outer(r.v,m),n));else if(r.err==='wait')for(const[f,t,x]of known())if(f!=='c')N[f]=view(...outer({a:0,b:0,[f]:x??num(t)},m),n)[f];
+ const o=known().map(e=>{const[f,t,x,first=t]=e;if(!(N[f]>0))return e;return Math.abs(num(first)-N[f])<1e-6?[f,first]:[f,fmt(N[f]),N[f],first]});if(JSON.stringify(o)===was)return;S.sh.v[kd()]=o;
  const k={a:'가로',b:'세로',c:'대각선'};say('바뀐 치수: '+o.map(([f,t])=>k[f]+' '+t).join(', '),o.some(e=>e[3]!=null));
  if(o.some(e=>e[3]!=null)){$('#bar').lastChild.textContent='적은 숫자 그대로';undoer=()=>{S.sh.v[kd()]=o.map(([f,t,,first=t])=>[f,first]);shapeBuild()}}
  const b=$('#sd');b.className='';void b.offsetWidth;b.className='turn'}
+[...$('#dpo').querySelectorAll('button')].forEach((e,i)=>e.onclick=()=>{const c=corner();c&&spin((c.a>c.b)===(i===0)?'0000':'1111')});
 function shapeBuild(){const kind=kd(),k=SH[kind],P=pic(),hh=P.H||346,box=$('#sd');
  pad(false);
  cornerBuild(kind==='rect');
@@ -265,6 +287,7 @@ function shapeBuild(){const kind=kd(),k=SH[kind],P=pic(),hh=P.H||346,box=$('#sd'
    if(i>=0)o.splice(i,1);for(const x of o)x.length=Math.min(x.length,3);if(e.value.trim()){o.push([f,e.value]); // 방금 고친 칸이 가장 새것
     if(o.length>k.k)o.shift()}
    shapeShow(f)};e.onblur=()=>{shapeShow();pad(false)}}
+ SPOT.forEach((n,i)=>{const e=document.createElement('button');e.className='post';e.textContent='↻';e.setAttribute('aria-label',n+' 기둥 돌리기');e.onclick=()=>spin([...rot()].map((x,j)=>j===i?1-x:x).join(''));box.append(e)});
  cur=box.querySelector('input');
  shapeShow()}
 // 큰 숫자판: 폰에서는 칸을 누르면 아래에서 나오고, PC 넓은 화면에서는 늘 보인다
@@ -330,6 +353,8 @@ function all(){if(!TABS[S.tab])S.tab='home';const now=S.tab==='diag'?'sh':S.tab,
  $('nav').hidden=at;$('#homeb').hidden=at;TABS[S.tab]()}
 addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))after(e.target)});
 const ro=new ResizeObserver(()=>{if(S.tab==='post')draw(calc());if(S.tab==='diag')pad($('#sd').contains(document.activeElement))});
+// 새 판으로 바뀐 뒤에는 보던 화면으로 돌아온다
+try{const w=JSON.parse(sessionStorage.getItem('calc-at'));sessionStorage.removeItem('calc-at');if(w&&TABS[w.t]){S.tab=w.t;trail.push(...w.b);$('#back').hidden=!trail.length;requestAnimationFrame(()=>scrollTo(0,w.y))}}catch{}
 try{all()}catch(e){console.error(e);S=fresh();all()}ro.observe($('main'));
 // 홈 화면에 아이콘 만들기: 카톡 안에서는 못 만들어서 휴대폰의 인터넷 앱으로 먼저 연다
 {const ua=navigator.userAgent,talk=/KAKAOTALK/i.test(ua),ios=/iPhone|iPad|iPod/.test(ua),b=$('#inst'),how=t=>{$('#how').textContent=t;$('#how').hidden=false};let ask=null;
@@ -344,5 +369,9 @@ try{all()}catch(e){console.error(e);S=fresh();all()}ro.observe($('main'));
  fetch('https://ezsytgrbpyfvlovntrpw.supabase.co/rest/v1/rpc/calc_open',{method:'POST',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json',apikey:'sb_publishable_7VUMH7z9T0t_0G_uwxwfig_UDwRfbld'},body:'{}'}).then(r=>{if(!r.ok)throw 0}).catch(()=>localStorage.setItem(K,old))}catch{}};
  count();document.addEventListener('visibilitychange',count)}
 navigator.serviceWorker?.register('sw.js').catch(()=>{});
+// 켜 둔 채로 다시 볼 때 새 판이 있으면 바꾼다. 숫자를 적는 중이면 건드리지 않고 다음에 본다
+{const now=[document.querySelector('style').textContent,document.currentScript.textContent],busy=()=>document.hidden||document.activeElement?.matches('input');
+ document.addEventListener('visibilitychange',async()=>{if(busy())return;try{const r=await fetch('./',{cache:'no-cache'}),t=(await r.text()).replace(/\r\n?/g,'\n');if(!r.ok||!t.includes('</html>')||now.every(x=>t.includes(x))||busy())return;
+  save();sessionStorage.setItem('calc-at',JSON.stringify({t:S.tab,b:trail,y:scrollY}));location.reload()}catch{}})}
 }
 </script></body></html>
