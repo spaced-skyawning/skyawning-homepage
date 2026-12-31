@@ -16,7 +16,7 @@ section[hidden]{display:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.wide{grid-column:1/-1}
 .sum{background:#eef2f7;margin:16px -16px 0;padding:14px 16px}.big{font-size:46px;line-height:1.1;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}.sum p{margin:4px 0 0}.warn{color:#a12b00;font-weight:700}
 .small{font-size:15px;color:var(--sub);margin:12px 0 0}
-#sd{position:relative;width:340px;margin:8px 0 0 calc(50% - 170px);scroll-margin-top:124px}#sd svg{display:block}#sd label{position:absolute;width:100px;font-size:15px;line-height:20px;text-align:center;letter-spacing:-.03em;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+#sd{position:relative;width:340px;margin:8px 0 0 calc(50% - 170px);scroll-margin-top:124px}#sd{isolation:isolate}#sd svg{display:block}#sd.slide{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}#sd.slide #s1{background:#ffffffd9;border-radius:6px;z-index:5}#sd.slide label.a,#sd.slide label.b{z-index:5}#sw{text-align:center;margin:4px 0 0}#sd label{position:absolute;width:100px;font-size:15px;line-height:20px;text-align:center;letter-spacing:-.03em;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 #sd input{display:block;height:44px;padding:0 3px;text-align:center;font-size:19px;letter-spacing:-.03em;border-color:#aab4c2;color:var(--red)}#sd input.know{border-color:var(--green);color:var(--ink)}
 section>#hc{background:none;box-shadow:none;padding:16px 14px;margin:0;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}#hc button{grid-column:span 2;word-break:keep-all}#hc .big{grid-column:span 3!important}#hc button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#fff;color:var(--ink);border-radius:20px;padding:14px 4px;box-shadow:0 2px 8px #0a254d26;font-size:20px;line-height:1.2;min-height:146px;letter-spacing:-.03em}#hc svg{width:72px;height:72px}#hc .big{min-height:236px;font-size:23px}#hc .big svg{width:100%;max-width:168px;height:120px}#hc span{font-size:15px;font-weight:400;color:var(--sub)}
 #s1{position:absolute;left:0;top:0;font-size:19px;line-height:24px;font-weight:800;color:var(--red)}
@@ -84,10 +84,10 @@ header{padding-top:env(safe-area-inset-top)}
 <p id="sm" style="margin:12px 0 0"></p>
 <div id="dp" hidden><h2>기둥 모양과 크기</h2><div class="two" id="dpk" style="grid-template-columns:repeat(3,1fr);margin-top:0"></div><p class="small" id="dpc" style="margin:10px 0 6px"></p><div class="two" id="dps" style="grid-template-columns:repeat(3,1fr);margin-top:0"></div>
 <div class="grid" id="dpf"><label for="dpa">기둥 가로 (mm)<input id="dpa" inputmode="decimal" autocomplete="off"></label><label for="dpb">기둥 세로 (mm)<input id="dpb" inputmode="decimal" autocomplete="off"></label></div>
-<div id="dpr"><h2>어디서 잰 치수예요?</h2><p class="small" style="margin:-4px 0 8px;word-break:keep-all">잰 곳을 먼저 고르고 숫자를 적으세요. 나중에 고르면 숫자가 따라 바뀌어요.</p><div class="two" id="dpt" style="grid-template-columns:repeat(3,1fr);margin-top:0"></div><div id="dpn" role="status" hidden><span></span><button>적은 숫자 그대로</button></div></div></div>
+<div id="dpr"><h2>어디서 잰 치수예요?</h2><p class="small" id="dptx" style="margin:-4px 0 8px;word-break:keep-all" hidden>가로, 세로는 늘 바깥 틀 끝에서 끝까지예요. 여기서는 대각선과 기둥 사이를 어디서 잴지 고르세요.</p><p class="small" id="dpty" style="margin:-4px 0 8px;word-break:keep-all">잰 곳을 먼저 고르고 숫자를 적으세요. 나중에 고르면 숫자가 따라 바뀌어요.</p><div class="two" id="dpt" style="grid-template-columns:repeat(3,1fr);margin-top:0"></div><div id="dpn" role="status" hidden><span></span><button>적은 숫자 그대로</button></div></div></div>
 <p class="small" id="dph" style="margin:14px 0 6px;word-break:keep-all" hidden>귀퉁이의 파란 동그라미를 누르면 거기서 기둥 중심까지 치수를 적을 수 있어요. 기둥을 두 개 이상 누르면 고른 기둥끼리만 치수가 나와요.</p>
 <p class="small" id="dpb2" style="margin:10px 0 6px;word-break:keep-all" hidden>검은 선이 바닥에 그린 밑선이에요. 노란 선은 밑선 자리끼리 이은 선이고, 보라 표시가 줄자를 대는 자리예요.</p>
-<div id="sd"></div>
+<div id="sd"></div><p class="small" id="sw" hidden>↔ 그림을 옆으로 밀면 나머지가 보여요.</p>
 <div class="keys" id="pad" hidden></div>
 <div id="dpo" hidden><div class="two" style="margin-top:0"><button id="pturn">↻ 고른 기둥 돌리기</button><button id="pnone">고른 것 풀기</button><button>모두 가로로</button><button>모두 세로로</button></div><p class="warn" id="dpw" style="margin:10px 0 0;word-break:keep-all"></p></div>
 <div id="dm"></div>
@@ -228,7 +228,7 @@ const cutOf=ref=>1-REF[ref][1]/2;
 const view=(W,H,n)=>{const[p,q,u,v]=posts(),c=(x,y)=>isR()&&n===1?Math.hypot(W,H)-2*reach(W,H,x.w):Math.hypot(W-n*(x.w+y.w),H-n*(x.h+y.h));return{a:W-n*(u.w+v.w),b:H-n*(q.h+v.h),c:c(u,q),top:W-n*(p.w+q.w),left:H-n*(p.h+u.h),d:c(p,v)}};
 const outer=(v,n)=>{const[,q,u,z]=posts();return[v.a+n*(u.w+z.w),v.b+n*(q.h+z.h)]};
 // ----- 중간 기둥. t 위, b 아래, l 왼쪽, r 오른쪽 = [이름, 세는 쪽, 시작 모서리, 끝 모서리, 재는 방향]
-const SIDE={t:['위쪽','왼쪽부터',0,1,'w'],b:['아래쪽','왼쪽부터',2,3,'w'],l:['왼쪽','위부터',0,2,'h'],r:['오른쪽','위부터',1,3,'h']},MOST=8;
+const SIDE={t:['위쪽','왼쪽부터',0,1,'w'],b:['아래쪽','왼쪽부터',2,3,'w'],l:['왼쪽','위부터',0,2,'h'],r:['오른쪽','위부터',1,3,'h']},MOST=20;
 // n = 개수, r = 기둥마다 돌린 방향, f = 직접 적은 것 [몇째, 적은 글, c 칸을 중심끼리 | i 칸을 사이로 | a 시작 귀퉁이에서 기둥 중심까지 | z 끝 귀퉁이에서], 오래된 것부터. e = 자리를 어느 귀퉁이에서 재나. 나머지 칸은 남은 길이를 똑같이 나눈다
 const mid=k=>{const m=S.sh.post.m,s=obj(m)&&m[k];return obj(s)&&Number.isInteger(s.n)&&s.n>0&&s.n<=MOST&&text(s.r)&&/^[01]*$/.test(s.r)&&s.r.length===s.n&&Array.isArray(s.f)&&s.f.length<=s.n&&s.f.every(x=>Array.isArray(x)&&x[0]>=0&&x[0]<=s.n&&text(x[1]))?s:{n:0,r:'',f:[],e:obj(s)&&s.e?1:0}};
 const setMid=(k,s)=>{S.sh.post.m={...(obj(S.sh.post.m)?S.sh.post.m:{}),[k]:s}},anyMid=()=>!!corner()&&Object.keys(SIDE).some(k=>mid(k).n),byC=()=>REF[S.sh.post.ref][1]===1;
@@ -242,7 +242,7 @@ function bays(k,W,H){const[,,i,j,d]=SIDE[k],s=mid(k),P=posts(),c=corner(),mids=[
  const cen=[];let run=q[0];mids.forEach((_,n)=>{run+=gap[n];cen.push(run+q[n+1]/2);run+=q[n+1]});const no=!bad&&!gap.every(x=>x>0);return{mids,gap,cen,len,shown:gap.map((x,n)=>byC()?x+half[n]:x),bad:bad||(no?'기둥이 이 길이에 다 안 들어가요. 개수나 거리를 줄여 주세요.':'')}}
 // ----- 고른 기둥. c0~c3 = 모서리, t0·b1… = 중간 기둥. 누른 차례대로 앞뒤끼리 잰다. 저장하지 않는다
 let pick=[];const every=()=>corner()?['c0','c1','c2','c3',...Object.keys(SIDE).flatMap(k=>[...mid(k).r].map((_,n)=>k+n))]:[];
-const nameOf=q=>q[0]==='c'?SPOT[q[1]]:SIDE[q[0]][0]+' 중간 '+(+q[1]+1),onSide=(q,k)=>q[0]===k||q[0]==='c'&&(+q[1]===SIDE[k][2]||+q[1]===SIDE[k][3]);
+const nameOf=q=>q[0]==='c'?SPOT[q[1]]:SIDE[q[0]][0]+' 중간 '+(+q.slice(1)+1),onSide=(q,k)=>q[0]===k||q[0]==='c'&&(+q[1]===SIDE[k][2]||+q[1]===SIDE[k][3]);
 const line=(a,b)=>Object.keys(SIDE).find(k=>onSide(a,k)&&onSide(b,k));
 // 바깥 크기 W×H 안에서 기둥마다 차지한 자리. 안 들어가는 변의 중간 기둥은 뺀다
 function places(W,H){const P=posts(),o={c0:{x:0,y:0,...P[0]},c1:{x:W-P[1].w,y:0,...P[1]},c2:{x:0,y:H-P[2].h,...P[2]},c3:{x:W-P[3].w,y:H-P[3].h,...P[3]}};
@@ -258,11 +258,13 @@ function ends(a,b,A,B,ref=S.sh.post.ref){
  const X=one('x','w',k&&SIDE[k][4]==='w'),Y=one('y','h',k&&SIDE[k][4]==='h');return[[X[0],Y[0]],[X[1],Y[1]]]}
 // org = 고른 귀퉁이 0~3. 칸 하나 = [변, 몇째 기둥, 끝 귀퉁이에서 재나]. 기둥이 없는 변은 적으면 하나 생긴다
 let org=null;const atEnd=(k,c)=>SIDE[k][3]===c?1:SIDE[k][2]===c?0:null;
-const dims=()=>!corner()?[]:Object.keys(SIDE).flatMap(k=>{const s=mid(k),q=[...pick].reverse().find(x=>x[0]===k),e=org==null?null:atEnd(k,org);if(e==null&&!q)return[];return[[k,q?+q[1]:s.e&&s.n?s.n-1:0,s.e?1:0]]});
+const dims=()=>!corner()?[]:Object.keys(SIDE).flatMap(k=>{const s=mid(k),q=[...pick].reverse().find(x=>x[0]===k),e=org==null?null:atEnd(k,org);if(e==null&&!q)return[];return[[k,q?+q.slice(1):s.e&&s.n?s.n-1:0,s.e?1:0]]});
 const fromCorner=c=>{for(const k in SIDE){const e=atEnd(k,c);if(e!=null)setMid(k,{...mid(k),e})}};
 const putPos=(k,n,t)=>{let z=mid(k);if(!z.n){if(num(t)==null)return;z={...z,n:1,r:rot()[SIDE[k][2]]}}const f=z.f.filter(x=>x[0]!==n||!/[az]/.test(x[2]));if(t.trim())f.push([n,t,z.e?'z':'a']);setMid(k,trim({...z,f}))};
 function pairs(W,H,ref=S.sh.post.ref){const o=places(W,H);return pick.slice(1).map((b,n)=>{const a=pick[n];if(!o[a]||!o[b])return[a,b,null];const[p,q]=ends(a,b,o[a],o[b],ref);return[a,b,Math.hypot(p[0]-q[0],p[1]-q[1])]})}
 const same=(x,y)=>Math.abs(x-y)<.05,refCut=()=>S.sh.post.s?cutOf(S.sh.post.ref):0;
+// edge = 가로·세로를 바깥 틀 끝에서 끝까지로 적는 때. inCut = 가로·세로 칸이 재는 자리, refCut = 대각선과 기둥끼리 길이를 재는 자리
+let held=null;const edge=()=>!!corner()&&(isR()||anyMid()),inCut=()=>held??(edge()?0:refCut());
 const kd=()=>'rect';
 // 직각이라서 가로² + 세로² = 대각선²
 function right(v){let{a,b,c}=v;if(a!=null&&b!=null);else if(a!=null)b=c>a?Math.sqrt(c*c-a*a):NaN;else a=c>b?Math.sqrt(c*c-b*b):NaN;
@@ -270,18 +272,22 @@ function right(v){let{a,b,c}=v;if(a!=null&&b!=null);else if(a!=null)b=c>a?Math.s
 const area=a=>a<1e4?fmt(a/100,2)+' cm²':fmt(a/1e6,3)+' m²',mm=a=>fmt(a)+' mm';
 // f: 칸 이름, k: 알아야 하는 값 개수, d: 처음 보이는 예
 const SH={
- rect:{n:'사각형',i:'M3 7H27V23H3zM3 23L27 7',get f(){const w=corner()?REF[S.sh.post.ref]:0;return{a:w?w[2]+' 가로':'가로',b:w?w[2]+' 세로':'세로',c:w?w[3]+' 대각선':'대각선'}},k:2,d:{a:'4000',b:'3000'},
+ rect:{n:'사각형',i:'M3 7H27V23H3zM3 23L27 7',get f(){const w=corner()?REF[S.sh.post.ref]:0,e=w&&edge()?REF.out:w;return{a:e?e[2]+' 가로':'가로',b:e?e[2]+' 세로':'세로',c:w?w[3]+' 대각선':'대각선'}},k:2,d:{a:'4000',b:'3000'},
   // 모서리 기둥이 있으면 가로·세로·대각선 모두 고른 자리(바깥, 중심, 안쪽)끼리 잰 길이. q = 거기서 기둥 사이를 구할 때 뺄 기둥 개수
   go:v=>{const n=refCut(),[,q,u,z]=posts();
+   if(corner()&&inCut()!==n){ // 틀 전체를 적고 대각선은 다른 자리에서 잴 때. 대각선을 적었으면 반씩 좁혀 찾는다
+    const wide=v.a!=null,K=wide?v.a:v.b,at=x=>wide?[K,x]:[x,K];let x=wide?v.b:v.a;
+    if(x==null){let lo=n*(wide?u.h+q.h:u.w+q.w),hi=v.c+K+2*lo;const len=x=>view(...at(x),n).c;if(!(len(lo)<=v.c))return[];for(let i=0;i<80;i++){const m=(lo+hi)/2;if(len(m)>v.c)hi=m;else lo=m}x=(lo+hi)/2}
+    const[W,H]=at(x),i=view(W,H,1);return i.a>0&&i.b>0&&i.top>0&&i.left>0?[{a:W,b:H,c:v.c??view(W,H,n).c}]:[]}
    if(isR()&&corner()&&n===1&&v.c!=null&&(v.a==null||v.b==null)){ // 안쪽 대각선을 적으면 거꾸로 푸는 식이 없어서 반씩 좁혀 찾는다
     const D=corner().a,side=(v.a??v.b)+2*D,len=x=>Math.hypot(side,x)-2*reach(side,x,D);let lo=2*D,hi=v.c+side+4*D;if(!(len(lo)<=v.c))return[];for(let i=0;i<80;i++){const m=(lo+hi)/2;if(len(m)>v.c)hi=m;else lo=m}const x=(lo+hi)/2-2*D;return x>.01?[{a:v.a??x,b:v.b??x,c:v.c}]:[]}
    if(isR()&&corner()&&n===1)return v.a>0&&v.b>0?[{a:v.a,b:v.b,c:view(...outer(v,1),1).c}]:[];
    const ox=n*(z.w-q.w),oy=n*(z.h-u.h),w={};if(v.a!=null)w.a=v.a+ox;if(v.b!=null)w.b=v.b+oy;if(v.c!=null)w.c=v.c;if(w.a<=0||w.b<=0)return[];
    return right(w).map(x=>({a:v.a??x.a-ox,b:v.b??x.b-oy,c:x.c})).filter(x=>{const i=view(...outer(x,n),1);return i.a>0&&i.b>0&&i.top>0&&i.left>0})},
-  out:v=>{const p=corner();if(!p)return[['대각선',mm(v.c)],['넓이',area(v.a*v.b)],['둘레',mm(2*(v.a+v.b))]];const[W,H]=outer(v,refCut());if(pick.length>1)return[...isR()?pairs(W,H,'in').flatMap(([a,b,x],n)=>{const t=`${n+1}번 ${nameOf(a)}, ${n+2}번 ${nameOf(b)}`,z=ref=>x==null?'다시 확인하세요':mm(pairs(W,H,ref)[n][2]);return[[t+' 재는 자리끼리',z('in')],['그 밑선 자리끼리',z('out')],['그 중심끼리',z('mid')]]}):pairs(W,H).map(([a,b,x],n)=>[`${n+1}번 ${nameOf(a)}, ${n+2}번 ${nameOf(b)}`,x==null?'다시 확인하세요':mm(x)]),['기둥',sizeOf(p)],['잰 곳',REF[S.sh.post.ref][0]]];const i=view(W,H,1),m=view(W,H,.5),m0=Math.hypot(W,H);
+  out:v=>{const p=corner();if(!p)return[['대각선',mm(v.c)],['넓이',area(v.a*v.b)],['둘레',mm(2*(v.a+v.b))]];const[W,H]=outer(v,inCut());if(pick.length>1)return[...isR()?pairs(W,H,'in').flatMap(([a,b,x],n)=>{const t=`${n+1}번 ${nameOf(a)}, ${n+2}번 ${nameOf(b)}`,z=ref=>x==null?'다시 확인하세요':mm(pairs(W,H,ref)[n][2]);return[[t+' 재는 자리끼리',z('in')],['그 밑선 자리끼리',z('out')],['그 중심끼리',z('mid')]]}):pairs(W,H).map(([a,b,x],n)=>[`${n+1}번 ${nameOf(a)}, ${n+2}번 ${nameOf(b)}`,x==null?'다시 확인하세요':mm(x)]),['기둥',sizeOf(p)],['잰 곳',REF[S.sh.post.ref][0]]];const i=view(W,H,1),m=view(W,H,.5),m0=Math.hypot(W,H);
    const two=(t,x,y,p,q)=>same(x,y)?[[t,mm(x)]]:[[t+p,mm(x)],[t+q,mm(y)]],R=' ↗ (빨간 선)',U=' ↘ (보라 선)';
    const wide=posts().map(x=>!upright(x)),all=Object.keys(SIDE).filter(k=>mid(k).n),turned=all.flatMap(k=>bays(k,W,H).mids.map((o,n)=>[SIDE[k][0]+' 중간 '+(n+1),!upright(o)])),up=[...SPOT.filter((x,j)=>!wide[j]),...turned.filter(x=>!x[1]).map(x=>x[0])],more=all.length?'모서리 ':'',dir=!canTurn(p)?[]:[['기둥 방향',up.length===0?WAY()[0]:up.length===4+turned.length?WAY()[1]:WAY()[2]+up.join(', ')]];
-   return[...(isR()?[['안쪽 대각선 (재는 자리끼리)',mm(i.c)]]:two('안쪽 대각선',i.c,i.d,R,U)),...two('중심 대각선',m.c,m.d,R,U),...(isR()?[['밑선 대각선 (귀퉁이끼리)',mm(m0)],['밑선 가로',mm(W)],['밑선 세로',mm(H)],['귀퉁이에서 재는 자리까지',mm(reach(W,H,p.a))]]:[['바깥 대각선',mm(m0)]]),...two(more+PN()+' 사이 가로',i.a,i.top,' 아래',' 위'),...two(more+PN()+' 사이 세로',i.b,i.left,' 오른쪽',' 왼쪽'),['기둥',sizeOf(p)],...dir,...all.map(k=>{const x=bays(k,W,H),t=x.shown,[n,from]=SIDE[k];return[`${n} 중간 기둥 ${x.mids.length}개, ${byC()?'중심끼리':'기둥 사이'}`,x.bad?'다시 확인하세요':t.every(y=>same(y,t[0]))?`${mm(t[0])}씩 ${t.length}칸`:from+' '+t.map(y=>fmt(y)).join(' / ')+' mm']}),...all.map(k=>{const x=bays(k,W,H),e=mid(k).e;return[`${SIDE[k][0]} 기둥 자리 (${SIDE[k][4]==='w'?e?'오른쪽':'왼쪽':e?'아래':'위'} 귀퉁이에서 중심까지)`,x.bad?'다시 확인하세요':x.cen.map(y=>fmt(e?x.len-y:y)).join(' / ')+' mm']}),['가로, 세로 잰 곳',REF[S.sh.post.ref][0]]]}}};
+   return[...(isR()?[['안쪽 대각선 (재는 자리끼리)',mm(i.c)]]:two('안쪽 대각선',i.c,i.d,R,U)),...two('중심 대각선',m.c,m.d,R,U),...(isR()?[['밑선 대각선 (귀퉁이끼리)',mm(m0)],['밑선 가로',mm(W)],['밑선 세로',mm(H)],['귀퉁이에서 재는 자리까지',mm(reach(W,H,p.a))]]:[['바깥 대각선',mm(m0)]]),...two(more+PN()+' 사이 가로',i.a,i.top,' 아래',' 위'),...two(more+PN()+' 사이 세로',i.b,i.left,' 오른쪽',' 왼쪽'),['기둥',sizeOf(p)],...dir,...all.map(k=>{const x=bays(k,W,H),t=x.shown,[n,from]=SIDE[k];return[`${n} 중간 기둥 ${x.mids.length}개, ${byC()?'중심끼리':'기둥 사이'}`,x.bad?'다시 확인하세요':t.every(y=>same(y,t[0]))?`${mm(t[0])}씩 ${t.length}칸`:from+' '+t.map(y=>fmt(y)).join(' / ')+' mm']}),...all.map(k=>{const x=bays(k,W,H),e=mid(k).e;return[`${SIDE[k][0]} 기둥 자리 (${SIDE[k][4]==='w'?e?'오른쪽':'왼쪽':e?'아래':'위'} 귀퉁이에서 중심까지)`,x.bad?'다시 확인하세요':x.cen.map(y=>fmt(e?x.len-y:y)).join(' / ')+' mm']}),['가로, 세로 잰 곳',edge()?'바깥 틀 끝에서 끝까지':REF[S.sh.post.ref][0]]]}}};
 // 적은 칸 = [칸, 보이는 글, 정확한 값, 처음 적은 글]. 뒤의 둘은 잰 곳을 바꿔 숫자가 바뀌었을 때만 있다
 const known=()=>S.sh.v[kd()]??=Object.entries(SH[kd()].d);
 function solve(){const k=SH[kd()],o=known(),v={};let err='';
@@ -289,10 +295,10 @@ function solve(){const k=SH[kd()],o=known(),v={};let err='';
  if(!err&&o.length<k.k)err='wait';if(kd()==='rect'&&corner()===false)err=KINDS[kindOf()].e+' 숫자로 적어 주세요.';if(err)return{err,all:[]};
  const all=k.go(v).filter(x=>Object.values(x).every(n=>n>0&&isFinite(n)));return{err:all.length?'':'이 값으로는 만들 수 없는 모양이에요. 값을 확인하세요.',all,v:all[0]}}
 const many=['','한','두','세','네'];
-function shapeShow(typing){const k=SH[kd()],o=known(),r=solve(),names=Object.keys(k.f);save();
+function shapeShow(typing){frame();const k=SH[kd()],o=known(),r=solve(),names=Object.keys(k.f);save();for(const f of names){const e=$('#s_'+f);e.previousSibling.data=k.f[f];e.setAttribute('aria-label',k.f[f]+' (mm)')}$('#dptx').hidden=!edge();$('#dpty').hidden=edge();
  for(const f of names){const e=$('#s_'+f),i=o.find(x=>x[0]===f);e.classList.toggle('know',!!i);if(f!==typing)e.value=i?i[1]:!r.v?'':fmt(r.v[f])}
  $('#sm').textContent=r.err&&r.err!=='wait'?r.err:names.length>k.k?`아는 값 ${many[k.k]} 개를 적으면 나머지가 빨간색으로 나와요.`:'값을 모두 적으면 아래에 답이 나와요.';$('#sm').className=r.err&&r.err!=='wait'?'warn':'';
- if(!corner()){pick=[];org=null}else{const l=every();pick=pick.filter(x=>l.includes(x))}$('#so').innerHTML=r.v?k.out(r.v).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join(''):'<dt>값을 더 적어 주세요.</dt>';const e=r.v&&outer(r.v,refCut()),w=r.v&&view(...e,refCut()),i=r.v&&view(...e,1);
+ if(!corner()){pick=[];org=null}else{const l=every();pick=pick.filter(x=>l.includes(x))}$('#so').innerHTML=r.v?k.out(r.v).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join(''):'<dt>값을 더 적어 주세요.</dt>';const e=r.v&&outer(r.v,inCut()),w=r.v&&view(...e,refCut()),i=r.v&&view(...e,1);
  const pp=r.v&&pick.length>1&&pairs(...e);$('#s1').innerHTML=!r.v?'':pick.length===1||org!=null&&!pick.length?(pick.length?'하나 더 누르면 사이 치수가 나와요':'귀퉁이에서 기둥 중심까지'):pp?pp.length>1?`고른 기둥 ${pick.length}개`:pp[0][2]==null?'다시 확인하세요':isR()&&refCut()===0?`밑선 ${fmt(pp[0][2])} <span>/ 재는 자리 ${fmt(pairs(...e,'in')[0][2])} mm</span>`:REF[S.sh.post.ref][2]+' '+mm(pp[0][2]):isR()&&refCut()===0?`밑선 ${fmt(r.v.c)} <span>/ 재는 자리 ${fmt(i.c)} mm</span>`:same(w.c,w.d)?k.f.c+' '+mm(r.v.c):`${k.f.c} ${fmt(r.v.c)} <span>/ ${fmt(w.d)} mm</span>`;
  $('#dpw').textContent=isR()?'':r.v&&!same(i.c,i.d)?'기둥 방향이 서로 달라서 두 안쪽 대각선 길이가 달라요.':r.v&&!(same(i.a,i.top)&&same(i.b,i.left))?'기둥 방향이 서로 달라서 마주 보는 기둥 사이 거리가 달라요.':'';
  if(r.v)ratio=e[0]/e[1];shapeDraw();midShow(typing,e)}
@@ -302,7 +308,7 @@ function midShow(typing,e){for(const k in SIDE){const s=mid(k),x=corner()&&e&&s.
 // 개수를 고르는 단추와 칸마다 거리를 적는 자리. 새 기둥은 시작 모서리 기둥과 같은 방향으로 선다
 function midBuild(){const box=$('#dm'),c=corner(),el=(t,k,x)=>{const e=document.createElement(t);if(k)e.className=k;if(x)e.textContent=x;return e},B=(t,name,fn)=>{const b=el('button','',t);if(name)b.setAttribute('aria-label',name);b.onclick=()=>{fn();midBuild();shapeShow()};return b};
  box.replaceChildren(el('h2','','중간 기둥'));if(!S.sh.post.s){box.append(el('p','small','위에서 기둥 크기를 먼저 고르면 그 사이에 기둥을 넣을 수 있어요.'));return}
- const st=el('div','st');box.append(el('p','small','더한 기둥은 같은 간격으로 서요. 자리를 적으면 거기로 옮겨 가요. 위의 가로, 세로에는 모서리 기둥끼리 잰 치수를 적으세요.'),st);
+ const st=el('div','st');box.append(el('p','small','더한 기둥은 같은 간격으로 서요. 자리를 적으면 거기로 옮겨 가요. 위의 가로, 세로는 바깥 틀 모서리 끝에서 끝까지예요.'),st);
  for(const k in SIDE){const[name,,i]=SIDE[k],s=mid(k),d=el('div'),t=el('span','',name),dn=B('−',name+' 기둥 빼기',()=>{const n=s.n-1;setMid(k,trim({...s,n,r:s.r.slice(0,n)}))}),up=B('+',name+' 기둥 더하기',()=>setMid(k,{...s,n:s.n+1,r:s.r+rot()[i]}));
   t.append(el('b','',s.n+'개'));dn.disabled=!s.n;up.disabled=s.n>=MOST;d.append(dn,t,up);st.append(d)}
  for(const k in SIDE){const[name,from]=SIDE[k],s=mid(k);if(!s.n)continue;const g=el('div','bay'),w=el('p','warn'),rt=el('div','rt');w.id='mw_'+k;w.style.margin='6px 0 0';
@@ -322,37 +328,42 @@ let ratio=4/3;
 const fit=(w,h,cy,lx=96,ly=96,cx=120)=>{const x=Math.max(lx,Math.min(w,h*ratio)),y=Math.max(ly,Math.min(h,w/ratio)),i=Math.round;return[i(cx-x/2),i(cy-y/2),i(cx+x/2),i(cy+y/2)]};
 const PIC={get rect(){const[l,t,r,b]=fit(220,200,150),p=`M${l} ${t}H${r}V${b}H${l}z`;return{at:{a:[70,262],b:[240,118],c:[70,112]},p,r:`M${l} ${b}L${r} ${t}`}}};
 // 모서리 기둥이 있을 때 그림: 빨간 선이 대각선, 파란 선이 가로·세로를 잰 자리
-function cornerPic(){const n=refCut(),P=posts(),dm=dims(),has=k=>dm.some(x=>x[0]===k),L=has('l'),Rt=has('r'),pt=has('t')?44:0,pb=has('b')?50:0,noh=L&&Rt,fw=noh?144:212-(L||Rt?82:0),lo=(a,b)=>pick.length>2&&a==='l'?178:mid(a).n>1||mid(b).n>1?146:104,ox=L?92:14,[l,t,r,b]=dm.length?fit(fw,188,138+pt,Math.min(fw,lo('t','b')),lo('l','r'),ox+fw/2):anyMid()?fit(212,188,138,176,146):fit(212,188,138),big=Math.max(P[0].w,P[0].h),px=x=>P[0].w===P[0].h?isH()?30:26:Math.round(Math.max(9,34*x/big)),[p,q,u,z]=P.map(o=>[px(o.w),px(o.h),o.o]);
+function cornerPic(){const n=refCut(),P=posts(),dm=dims(),has=k=>dm.some(x=>x[0]===k),L=has('l'),Rt=has('r'),pt=has('t')?54:0,pb=has('b')?60:0,noh=anyMid()||dm.length>0,big=Math.max(P[0].w,P[0].h),even=P[0].w===P[0].h,m0=even?isH()?30:26:34,
+ // 한 변에 7개까지는 화면 너비 340에 꽉 차게, 더 많으면 기둥 크기를 지키고 틀을 옆으로 늘려서 밀어 본다
+ [l,t,r,b,wd]=(()=>{if(!noh)return[...fit(204,188,138),340];const nh=Math.max(mid('t').n,mid('b').n),nv=Math.max(mid('l').n,mid('r').n),A=L?92:16,B=Rt?104:28,room=340-A-B,F=Math.max(96,Math.min(room,230*ratio),nh?(nh+2)*(nh>7||!(L||Rt)?32:24):0),h=Math.max(pick.length>2?120:96,Math.min(F>230*ratio+1?330:230,F/ratio),nv?(nv+2)*26:0),all=A+F+B,x=Math.round(A+Math.max(0,(340-all)/2)),y=44+pt;return[x,y,Math.round(x+F),Math.round(y+h),Math.max(340,Math.round(all))]})(),
+ // 기둥은 모두 같은 비율로 그린다
+ sc=Math.min(1,...Object.keys(SIDE).map(k=>.72*('tb'.includes(k)?r-l:b-t)/((mid(k).n+2)*m0))),px=x=>Math.round(10*sc*(even?m0:Math.max(9,m0*x/big)))/10,[p,q,u,z]=P.map(o=>[px(o.w),px(o.h),o.o]);
  const box=(x,y,[w,h,o])=>{if(isR())return`M${x} ${y+h/2}a${w/2} ${w/2} 0 1 0 ${w} 0a${w/2} ${w/2} 0 1 0 ${-w} 0z`;if(!isH())return`M${x} ${y}h${w}v${h}h${-w}z`;
   const t=(o?w:h)*.2,e=((o?h:w)-(o?h:w)*.2)/2;return o?`M${x} ${y}h${t}v${e}h${w-2*t}v${-e}h${t}v${h}h${-t}v${-e}h${2*t-w}v${e}h${-t}z`:`M${x} ${y}h${w}v${t}h${-e}v${h-2*t}h${e}v${t}h${-w}v${-t}h${e}v${2*t-h}h${-e}z`},rx=l+n*u[0],ry=b-n*u[1],sx=r-n*q[0],sy=t+n*q[1],zx=r-n*z[0],zy=b-n*z[1],px0=l+n*p[0],py0=t+n*p[1],at=[[l,t,p],[r-q[0],t,q],[l,b-u[1],u],[r-z[0],b-z[1],z]];
  const M=midPic([l,t,r,b],[p,q,u,z],px),W=view(1e4*ratio,1e4,n),two=!same(W.c,W.d);
  const E=([x,y,[w,h]])=>({x,y,w,h}),[ra,rb]=isR()?ends('c2','c1',E(at[2]),E(at[1])):[[rx,ry],[sx,sy]],ya=isR()?b-u[1]/2:0,xa=r-q[0]/2,tick=isR()&&n!==.5&&pick.length<2?[['c2','c1',2,1],['c0','c3',0,3]].flatMap(([a,c,i,j])=>{const[o,e]=ends(a,c,E(at[i]),E(at[j]),'in'),l=Math.hypot(e[0]-o[0],e[1]-o[1]),x=(e[1]-o[1])/l*10,y=(o[0]-e[0])/l*10;return[o,e].map(p=>`M${p[0]-x} ${p[1]-y}L${p[0]+x} ${p[1]+y}`)}).join(''):'';
- const Y=pt+pb,dl=[],box2=[];for(const[k,m,e]of dm){const hz='tb'.includes(k),i=M.id.indexOf(k+m),v=M.at[i],c0=hz?(e?r:l):(e?b:t),c1=v?(hz?v[0]+v[2][0]/2:v[1]+v[2][1]/2):hz?(l+r)/2:(t+b)/2,mm=(c0+c1)/2,g=c1>c0?1:-1,o={t:t-9,b:b+16,l:l-9,r:r+15}[k],tk=6;
+ const Y=noh?b+pb-226+(mid('b').n&&!pb?10:0):0,dl=[],box2=[];for(const[k,m,e]of dm){const hz='tb'.includes(k),i=M.id.indexOf(k+m),v=M.at[i],c0=hz?(e?r:l):(e?b:t),c1=v?(hz?v[0]+v[2][0]/2:v[1]+v[2][1]/2):hz?(l+r)/2:(t+b)/2,mm=(c0+c1)/2,g=c1>c0?1:-1,o={t:t-20,b:b+26,l:l-20,r:r+20}[k],tk=6;
   const ar=(x,d)=>hz?`M${x+d*6} ${o-4}L${x} ${o}L${x+d*6} ${o+4}`:`M${o-4} ${x+d*6}L${o} ${x}L${o+4} ${x+d*6}`;
   dl.push(hz?`M${c0} ${o}H${c1}M${c0} ${o-tk}v${2*tk}M${c1} ${o-tk}v${2*tk}`:`M${o} ${c0}V${c1}M${o-tk} ${c0}h${2*tk}M${o-tk} ${c1}h${2*tk}`,ar(c0,g),ar(c1,-g));
-  box2.push([k,m,hz?Math.max(0,Math.min(274,mm-33)):k==='l'?l-14-66:r+20,hz?(k==='t'?t-9-7-34:b+16+7):Math.max(t-14,Math.min(b-20,mm-17))])}
- return{dl:dl.join(''),box2,noh,org:[[l,t],[r,t],[l,b],[r,b]],mid:[(l+r)/2,(t+b)/2],at:{a:[Math.round((l+r)/2-50),256+Y],b:noh?[236,256+Y]:[240,106+pt],c:[Math.round((l+r)/2-50),94+pt]},post:Object.fromEntries([...at.map((x,n)=>['c'+n,x]),...M.at.map((x,n)=>[M.id[n],x])]),f:`M${l} ${t}H${r}V${b}H${l}z`,q:`M${l+p[0]} ${t}H${r-q[0]}M${l+u[0]} ${b}H${r-z[0]}M${l} ${t+p[1]}V${b-u[1]}M${r} ${t+q[1]}V${b-z[1]}`,p:[...at.slice(0,2),...M.at,...at.slice(2)].map(x=>box(...x)).join(''),no:M.no,pf:'#ffc83d',base:isR()?`M${l} ${t}H${r}V${b}H${l}z`:'',yel:isR()&&pick.length<2?`M${l} ${t}L${r} ${b}M${l} ${b}L${r} ${t}`:'',tick,r:`M${ra}L${rb}`,r2:two?`M${px0} ${py0}L${zx} ${zy}`:'',dots:n===1&&tick?[]:[ra,rb],
-  z:isR()?`M${rx} ${246+Y}H${zx}M${rx} ${ya}V${251+Y}M${zx} ${ya}V${251+Y}`+(noh?`M333 ${t}V${251+Y}M${r} ${t}H337`:`M235 ${sy}V${zy}M${xa} ${sy}H240M${xa} ${zy}H240`):`M${rx} ${246+Y}H${zx}M${rx} ${ry}V${251+Y}M${zx} ${zy}V${251+Y}`+(noh?`M333 ${t}V${251+Y}M${r} ${t}H337`:`M235 ${sy}V${zy}M${sx} ${sy}H240M${zx} ${zy}H240`),H:330+Y}}
+  box2.push([k,m,hz?k==='b'?Math.max(l+4,Math.min(r-70,mm-33)):Math.max(0,Math.min(wd-66,mm-33)):k==='l'?l-25-66:r+25,hz?(k==='t'?t-61:b+33):Math.max(t+3,Math.min(b-37,mm-17))])}
+ const X=noh?r+(Rt?98:22):235,bx=Math.min(236,Math.max(X-50,106)),ax=Math.max(0,Math.min(bx-106,(l+r)/2-50));return{wd,dl:dl.join(''),box2,org:[[l,t],[r,t],[l,b],[r,b]],mid:[(l+r)/2,(t+b)/2],at:{a:[Math.round(noh?ax:(l+r)/2-50),256+Y],b:noh?[Math.round(bx),256+Y]:[240,106],c:[Math.round((l+r)/2-50),94+pt]},post:Object.fromEntries([...at.map((x,n)=>['c'+n,x]),...M.at.map((x,n)=>[M.id[n],x])]),f:`M${l} ${t}H${r}V${b}H${l}z`,q:`M${l+p[0]} ${t}H${r-q[0]}M${l+u[0]} ${b}H${r-z[0]}M${l} ${t+p[1]}V${b-u[1]}M${r} ${t+q[1]}V${b-z[1]}`,p:[...at.slice(0,2),...M.at,...at.slice(2)].map(x=>box(...x)).join(''),no:M.no,pf:'#ffc83d',base:isR()?`M${l} ${t}H${r}V${b}H${l}z`:'',yel:isR()&&pick.length<2?`M${l} ${t}L${r} ${b}M${l} ${b}L${r} ${t}`:'',tick,r:`M${ra}L${rb}`,r2:two?`M${px0} ${py0}L${zx} ${zy}`:'',dots:n===1&&tick?[]:[ra,rb],
+  z:(()=>{const e=inCut(),A=!e,h=[l+e*u[0],r-e*z[0]],V=[t+e*q[1],b-e*z[1]],y=250+Y,x=X,xs=A?[r,r]:isR()?[xa,xa]:[sx,r-n*z[0]],ys=A?[b,b]:isR()?[ya,ya]:[b-n*u[1],b-n*z[1]];
+   return`M${h[0]} ${y}H${h[1]}M${h[0]} ${ys[0]}V${y+5}M${h[1]} ${ys[1]}V${y+5}M${x} ${V[0]}V${V[1]}M${xs[0]} ${V[0]}H${x+5}M${xs[1]} ${V[1]}H${x+5}`+(A?`M${l+6} ${y-4}L${l} ${y}L${l+6} ${y+4}M${r-6} ${y-4}L${r} ${y}L${r-6} ${y+4}M${x-4} ${t+6}L${x} ${t}L${x+4} ${t+6}M${x-4} ${b-6}L${x} ${b}L${x+4} ${b-6}`:'')+(noh&&wd===340?Array.from({length:Math.max(0,Math.floor((y+4-V[1])/9))},(_,i)=>`M${x} ${V[1]+7+i*9}v4`).join(''):'')})(),H:330+Y}}
 // 중간 기둥은 칸 거리 비율대로 놓고, 많으면 작게 그린다. 칸마다 번호를 붙여 아래 칸과 맞춘다
-function midPic([l,t,r,b],P,px){const at=[],no=[],id=[];if(!anyMid())return{at,no,id};const R=solve(),o=R.v?outer(R.v,refCut()):[4e3*ratio,4e3];
+function midPic([l,t,r,b],P,px){const at=[],no=[],id=[];if(!anyMid())return{at,no,id};const R=solve(),o=R.v?outer(R.v,inCut()):[4e3*ratio,4e3];
  for(const k of['t','l','r','b']){if(!mid(k).n)continue;const[,,i,j,d]=SIDE[k],x=bays(k,...o),D=d==='w'?0:1,a=(D?t:l)+P[i][D],len=(D?b:r)-P[j][D]-a;let m=x.mids.map(v=>[px(v.w),px(v.h),v.o]);
-  const all=v=>v.reduce((q,y)=>q+y[D],0),f=Math.min(1,len*.5/all(m));m=m.map(v=>[v[0]*f,v[1]*f,v[2]]);const left=len-all(m),g=x.bad?x.gap.map(()=>1):x.gap,sum=g.reduce((q,v)=>q+v);let c=a;
-  g.forEach((q,n)=>{const w=left*q/sum;no.push([D?(k==='l'?l:r):c+w/2,D?c+w/2:(k==='t'?t:b),n+1]);c+=w;const v=m[n];if(v){id.push(k+n);at.push(D?[k==='l'?l:r-v[0],c,v]:[c,k==='t'?t:b-v[1],v]);c+=v[D]}})}
+  const all=v=>v.reduce((q,y)=>q+y[D],0),f=Math.min(1,len*.8/all(m));m=m.map(v=>[v[0]*f,v[1]*f,v[2]]);const left=len-all(m),g=x.bad?x.gap.map(()=>1):x.gap,sum=g.reduce((q,v)=>q+v);let c=a;
+  g.forEach((q,n)=>{const w=left*q/sum;no.push([D?(k==='l'?l-10:r+13):c+w/2,D?c+w/2:(k==='t'?t-11:b+17),n+1]);c+=w;const v=m[n];if(v){id.push(k+n);at.push(D?[k==='l'?l:r-v[0],c,v]:[c,k==='t'?t:b-v[1],v]);c+=v[D]}})}
  return{at,no,id}}
 const pic=()=>S.sh.post.s?cornerPic():PIC.rect;
-function shapeDraw(){const P=pic(),on=pick.length>1&&P.post,box=$('#sd'),R=on&&solve(),V=on&&R.v?pairs(...outer(R.v,refCut())):[];
+function shapeDraw(){const P=pic(),on=pick.length>1&&P.post,box=$('#sd'),R=on&&solve(),V=on&&R.v?pairs(...outer(R.v,inCut())):[];
  const spot=(me,p,q)=>{let best,low=1e9;const hit=(m,x,y,e)=>Math.abs(x-m[0])<31+e&&Math.abs(y-m[1]+5)<9+e;for(let f=2;f<9;f++)for(const y of[0,-13,13,-22,22]){const m=[p[0]+(q[0]-p[0])*f/10,p[1]+(q[1]-p[1])*f/10+5+y];let c=Math.abs(y)/12+Math.abs(f-5)/4;for(const u of used)if(Math.abs(u[0]-m[0])<64&&Math.abs(u[1]-m[1])<18)c+=20;for(const k of pick){const o=E(k);if(hit(m,o.x+o.w/2,o.y+o.h/2,8))c+=4}for(const[a,b,x]of V)if(x!=null&&(a!==me[0]||b!==me[1])){const[r,t]=ends(a,b,E(a),E(b));for(let i=0;i<=20;i++)if(hit(m,r[0]+(t[0]-r[0])*i/20,r[1]+(t[1]-r[1])*i/20,1)){c+=8;break}}if(c<low){low=c;best=m}}return best},used=[],E=k=>{const[x,y,[w,h]]=P.post[k];return{x,y,w,h}},L=V.filter(x=>x[2]!=null).map(([a,b,x])=>{const[p,q]=ends(a,b,E(a),E(b)),k=line(a,b),at=f=>[p[0]+(q[0]-p[0])*f+({l:34,r:-34}[k]||0),p[1]+(q[1]-p[1])*f+({t:24,b:-14}[k]||5)],away=()=>{const x=(p[0]+q[0])/2,y=(p[1]+q[1])/2,X=(P.mid?.[0]??120)-x,Y=(P.mid?.[1]??138)-y,l=Math.hypot(X,Y)||1;return[x+X/l*46,y+Y/l*34+5]},m=!k&&V.length>1?spot([a,b],p,q):(!k&&Math.hypot(p[0]-q[0],p[1]-q[1])<95?[away(),at(.5)]:[.5,.3,.7,.2,.8].map(at)).find(m=>used.every(u=>Math.abs(u[0]-m[0])>62||Math.abs(u[1]-m[1])>19))||at(.5);used.push(m);return[p,q,m,x]});
  const bar=(p,q)=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1,x=(q[1]-p[1])/l*10,y=(p[0]-q[0])/l*10;return[p,q].map(o=>`M${o[0]-x} ${o[1]-y}L${o[0]+x} ${o[1]+y}`).join('')},rp=on&&isR()?V.filter(x=>x[2]!=null):[];if(rp.length&&refCut()!==.5){P.yel=rp.map(([a,b])=>line(a,b)?'':'M'+ends(a,b,E(a),E(b),'out').join('L')).join('');P.tick=rp.map(([a,b])=>bar(...ends(a,b,E(a),E(b),'in'))).join('')}
  const solo=!on&&!!P.box2?.length,D=on?L.map(([p,q])=>`M${p}L${q}`).join(''):solo?'':P.r;if(solo){P.yel=P.tick=P.r2='';P.dots=[]}
- const g=box.querySelector('svg'),hh=P.H||346;g.setAttribute('height',hh);g.setAttribute('viewBox',`0 0 340 ${hh}`);for(const f in P.at){const l=box.querySelector('label.'+f);if(l){l.style.left=P.at[f][0]+'px';l.style.top=P.at[f][1]+'px'}}
- box.querySelector('svg').innerHTML=`${body(P)}${P.base?`<path d="${P.base}" stroke-width="3"/><path d="${P.yel}" stroke="#f0a010" stroke-width="2.5"/>`:`<path d="${P.q||''}" stroke-width="2" stroke-dasharray="6 5"/>`}<path d="${P.z||''}" stroke="#0a66b7" stroke-width="2"/><path d="${P.dl||''}" stroke="#d3202b" stroke-width="2"/><path d="${on?'':P.r2||''}" stroke="#7a3fb5" stroke-width="3" stroke-dasharray="9 5"/><path d="${D}" stroke="#d3202b" stroke-width="5" stroke-linecap="round"/><path d="${D}" stroke="#ff9a9f" stroke-width="1.5"/><path d="${P.tick||''}" stroke="#8a2be2" stroke-width="5" stroke-linecap="round"/>${(on?isR()&&refCut()===1?[]:L.flatMap(x=>[x[0],x[1]]):P.dots||[]).map(([x,y])=>BALL(x,y,on?4:6)).join('')}${pick.length||P.box2?.length?'':(P.no||[]).map(([x,y,n])=>TXT(x,y+5,n,14,'#0a4f91')).join('')}${L.map(x=>TXT(x[2][0],x[2][1],fmt(x[3]),17,'#d3202b')).join('')}`;
+ const g=box.querySelector('svg'),hh=P.H||346;g.setAttribute('height',hh);const wd=P.wd||340;g.setAttribute('width',wd);g.setAttribute('viewBox',`0 0 ${wd} ${hh}`);$('#sw').hidden=wd===340;box.classList.toggle('slide',wd>340);stay();for(const f in P.at){const l=box.querySelector('label.'+f);if(l){l.style.left=P.at[f][0]+'px';l.style.top=P.at[f][1]+'px'}}
+ box.querySelector('svg').innerHTML=`${body(P)}${P.base?`<path d="${P.base}" stroke-width="3"/><path d="${P.yel}" stroke="#f0a010" stroke-width="2.5"/>`:`<path d="${P.q||''}" stroke-width="2" stroke-dasharray="6 5"/>`}<path d="${P.z||''}" stroke="#0a66b7" stroke-width="2"/><path d="${P.dl||''}" stroke="#d3202b" stroke-width="2"/><path d="${on?'':P.r2||''}" stroke="#7a3fb5" stroke-width="3" stroke-dasharray="9 5"/><path d="${D}" stroke="#d3202b" stroke-width="5" stroke-linecap="round"/><path d="${D}" stroke="#ff9a9f" stroke-width="1.5"/><path d="${P.tick||''}" stroke="#8a2be2" stroke-width="5" stroke-linecap="round"/>${(on?isR()&&refCut()===1?[]:L.flatMap(x=>[x[0],x[1]]):P.dots||[]).map(([x,y])=>BALL(x,y,on?4:6)).join('')}${pick.length||P.box2?.length?'':(P.no||[]).map(([x,y,n])=>TXT(x,y+5,n,14,'#0a4f91')).join('')}${L.map(x=>TXT(x[2][0],x[2][1],fmt(x[3]),V.length>2?15:17,'#d3202b')).join('')}`;
  box.classList.toggle('pick',!!on);box.classList.toggle('solo',solo);
  // 치수 칸은 같은 칸이면 그대로 두어 적는 동안 끊기지 않는다
  const want=(P.box2||[]).map(x=>`d_${x[0]}${x[1]}`);box.querySelectorAll('label.dim').forEach(l=>want.includes(l.firstChild.id)||l.remove());
  (P.box2||[]).forEach(([k,n,x,y])=>{const id=`d_${k}${n}`;let e=$('#'+id);if(!e){const l=document.createElement('label');e=document.createElement('input');l.className='dim';e.id=id;e.inputMode='none';e.autocomplete='off';e.placeholder='기둥까지';l.append(e);box.append(l);
    e.onfocus=()=>{cur=e;pad(true);if(!e.classList.contains('know'))e.select()};e.oninput=()=>{const was=mid(k).n;putPos(k,n,e.value);if(mid(k).n!==was)midBuild();shapeShow(id)};e.onblur=()=>{shapeShow();pad(false)}}
   e.setAttribute('aria-label',`${SIDE[k][0]} ${SPOT[SIDE[k][mid(k).e?3:2]]} 귀퉁이에서 기둥 중심까지 (mm)`);e.parentNode.style.cssText=`left:${x}px;top:${y}px`});
- const on2=new Set((P.box2||[]).map(([k])=>SIDE[k][mid(k).e?3:2]));if(!P.org)box.querySelectorAll('.org').forEach(e=>e.remove());else P.org.forEach(([x,y],i)=>{let e=box.querySelector(`[data-o="${i}"]`);if(!e){e=document.createElement('button');e.className='org';e.dataset.o=i;e.append(document.createElement('i'));e.setAttribute('aria-label',SPOT[i]+' 귀퉁이에서 재기');e.onclick=()=>{org=org===i?null:i;if(org!=null)fromCorner(i);midBuild();shapeShow()};box.append(e)}
+ const on2=new Set((P.box2||[]).map(([k])=>SIDE[k][mid(k).e?3:2]));if(!P.org)box.querySelectorAll('.org').forEach(e=>e.remove());else P.org.forEach(([x,y],i)=>{let e=box.querySelector(`[data-o="${i}"]`);if(!e){e=document.createElement('button');e.className='org';e.dataset.o=i;e.append(document.createElement('i'));e.setAttribute('aria-label',SPOT[i]+' 귀퉁이에서 재기');e.onclick=()=>{org=org===i?null:i;if(org!=null)fromCorner(i);midBuild();shapeShow();near()};box.append(e)}
   e.style.left=x-16+(i%2?7:-7)+'px';e.style.top=y-16+(i>1?7:-7)+'px';e.setAttribute('aria-pressed',on2.has(i))});
  // 기둥마다 누르는 자리. 손가락으로 누르기 쉽게 기둥보다 크게, 옆 기둥과는 안 겹치게
  const ids=P.post?every():[],old=[...box.querySelectorAll('.post')],c=corner();if(old.map(e=>e.dataset.q).join()!==ids.join()){old.forEach(e=>e.remove());for(const q of ids){const e=document.createElement('button');e.className='post';e.dataset.q=q;e.setAttribute('aria-label',nameOf(q)+' 기둥 고르기');e.onclick=()=>choose(q);box.append(e)}}
@@ -360,12 +371,15 @@ function shapeDraw(){const P=pic(),on=pick.length>1&&P.post,box=$('#sd'),R=on&&s
   e.style.cssText=`left:${x+w/2-W/2}px;top:${y+h/2-H/2}px;width:${W}px;height:${H}px;z-index:${k==='c'?1:2}`;e.setAttribute('aria-pressed',n>=0);e.innerHTML=n<0?'':`<i>${n+1}</i>`});
  $('#dph').hidden=$('#dpo').hidden=!c;const sq=!canTurn(c);$('#dpb2').hidden=!c||!isR();$('#pturn').hidden=sq;document.querySelectorAll('#dpo button:nth-child(n+3)').forEach((e,i)=>{e.hidden=sq;e.textContent=WAY()[i]});$('#pturn').disabled=!pick.length;$('#pnone').disabled=!pick.length&&org==null;
  document.querySelectorAll('#dm [data-q]').forEach(e=>e.setAttribute('aria-pressed',pick.includes(e.dataset.q)))}
+const stay=()=>{const b=$('#sd'),x=b.classList.contains('slide')?b.scrollLeft:0;b.querySelectorAll('#s1,label.a,label.b').forEach(e=>e.style.transform=x?`translateX(${x}px)`:'')};$('#sd').addEventListener('scroll',stay,{passive:true});
+// 새로 나온 치수 칸이 화면 밖이면 거기까지 밀어 준다
+const near=k=>{const b=$('#sd'),l=[...b.querySelectorAll('label.dim')].find(e=>!k||e.firstChild.id[2]===k);if(!l||!b.classList.contains('slide'))return;const x=parseFloat(l.style.left);if(x<b.scrollLeft)b.scrollLeft=x-6;else if(x+72>b.scrollLeft+340)b.scrollLeft=x-268};
 const TXT=(x,y,t,z,c)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="800" fill="${c}" stroke="#fff" stroke-width="5" paint-order="stroke">${t}</text>`;
 // 이웃한 두 변의 기둥을 이어서 고르면, 아직 자리를 안 적은 변은 두 변이 만나는 귀퉁이에서 잰다
-const choose=q=>{pick=pick.includes(q)?pick.filter(x=>x!==q):[...pick,q];const[a,b]=pick.slice(-2).map(x=>x[0]);if(b&&pick.at(-1)===q&&a!=='c'&&b!=='c'&&a!==b){const c=[0,1,2,3].find(i=>atEnd(a,i)!=null&&atEnd(b,i)!=null);if(c!=null){org=null;for(const k of[a,b])if(!mid(k).f.some(x=>/[az]/.test(x[2])))setMid(k,{...mid(k),e:atEnd(k,c)});midBuild()}}shapeShow()};
+const choose=q=>{pick=pick.includes(q)?pick.filter(x=>x!==q):[...pick,q];const[a,b]=pick.slice(-2).map(x=>x[0]);if(b&&pick.at(-1)===q&&a!=='c'&&b!=='c'&&a!==b){const c=[0,1,2,3].find(i=>atEnd(a,i)!=null&&atEnd(b,i)!=null);if(c!=null){org=null;for(const k of[a,b])if(!mid(k).f.some(x=>/[az]/.test(x[2])))setMid(k,{...mid(k),e:atEnd(k,c)});midBuild()}}shapeShow();if(pick.includes(q))near(q[0])};
 const allMid=x=>{for(const k in SIDE){const s=mid(k);if(s.n)setMid(k,{...s,r:x.repeat(s.n)})}};
 const flip=(t,n)=>[...t].map((x,j)=>j===n?1-x:x).join('');
-$('#pturn').onclick=()=>{for(const q of pick){const k=q[0],n=+q[1];if(k==='c')S.sh.post.r=flip(rot(),n);else setMid(k,{...mid(k),r:flip(mid(k).r,n)})}midBuild();shapeShow()};
+$('#pturn').onclick=()=>{for(const q of pick){const k=q[0],n=+q.slice(1);if(k==='c')S.sh.post.r=flip(rot(),n);else setMid(k,{...mid(k),r:flip(mid(k).r,n)})}midBuild();shapeShow()};
 $('#pnone').onclick=()=>{pick=[];org=null;shapeShow()};
 const body=P=>P.pf?`<path d="${P.f}" fill="#e6ebf2" stroke="none"/>`+ext(P.p,7,7,'gold',2,'#ffcf4d'):ext(P.p,7,7,'steel',2.5);
 function cornerBuild(on){const p=S.sh.post;$('#dp').hidden=!on;if(!on)return;const K=KINDS[kindOf()];$('#dpf').hidden=p.s!=='x';$('#dpc').textContent=K.c;
@@ -376,14 +390,19 @@ function cornerBuild(on){const p=S.sh.post;$('#dp').hidden=!on;if(!on)return;con
  Object.values(REF).forEach((x,i)=>$('#dpt').children[i].insertAdjacentHTML('afterbegin',refPic(x[1])));
  for(const f of['a','b']){const e=$('#dp'+f);e.value=p[f];e.oninput=()=>{p[f]=e.value;midBuild();shapeShow()}}}
 // 잰 곳을 바꾸면 틀은 그대로 두고 숫자만 그 자리에서 잰 치수로. 적은 숫자를 그대로 쓰고 싶으면 알림에서 고른다
-function turn(v){const p=S.sh.post,m=cutOf(p.ref),n=cutOf(v),c=corner(),r=solve(),was=JSON.stringify(known());p.ref=v;$('#dpn').hidden=true;if(m===n||!c)return;
- const N={};if(r.v)Object.assign(N,view(...outer(r.v,m),n));else if(r.err==='wait')for(const[f,t,x]of known())if(f!=='c')N[f]=view(...outer({a:0,b:0,[f]:x??num(t)},m),n)[f];
- const o=known().map(e=>{const[f,t,x,first=t]=e;if(!(N[f]>0))return e;return Math.abs(num(first)-N[f])<1e-6?[f,first]:[f,fmt(N[f]),N[f],first]});if(JSON.stringify(o)===was)return;S.sh.v[kd()]=o;
- const k={a:'가로',b:'세로',c:'대각선'};const nb=$('#dpn');nb.hidden=false;nb.firstChild.textContent='바뀐 치수: '+o.map(([f,t])=>k[f]+' '+t).join(', ');nb.lastChild.hidden=!o.some(e=>e[3]!=null);
+function turn(v){const p=S.sh.post,m=cutOf(p.ref),n=cutOf(v),c=corner(),k=inCut(),r=solve();p.ref=v;$('#dpn').hidden=true;if(m===n||!c)return;
+ const N=moved(r,k,n);if(edge()){delete N.a;delete N.b}p.fc=inCut();swap(N)}
+// k 자리에서 적은 값을 n 자리에서 잰 값으로
+function moved(r,k,n){const N={};if(r.v)Object.assign(N,view(...outer(r.v,k),n));else if(r.err==='wait')for(const[f,t,x]of known())if(f!=='c')N[f]=view(...outer({a:0,b:0,[f]:x??num(t)},k),n)[f];return N}
+function swap(N){const was=JSON.stringify(known()),o=known().map(e=>{const[f,t,x,first=t]=e;if(!(N[f]>0))return e;return Math.abs(num(first)-N[f])<1e-6?[f,first]:[f,fmt(N[f]),N[f],first]});if(JSON.stringify(o)===was)return;S.sh.v[kd()]=o;
+ const k={a:'가로',b:'세로',c:'대각선'};const nb=$('#dpn');nb.hidden=false;nb.firstChild.textContent='바뀐 치수: '+o.filter(e=>N[e[0]]>0).map(([f,t])=>k[f]+' '+t).join(', ');nb.lastChild.hidden=!o.some(e=>e[3]!=null);
  nb.lastChild.onclick=()=>{nb.hidden=true;S.sh.v[kd()]=o.map(([f,t,,first=t])=>[f,first]);shapeBuild()};
  const b=$('#sd');b.className='';void b.offsetWidth;b.className='turn'}
+// 원형으로 바꾸거나 중간 기둥을 넣고 빼서 가로·세로를 재는 자리가 달라졌을 때. fc = 지금 적힌 가로·세로가 재는 자리. 없으면 예전 판에서 적은 것
+function frame(){const p=S.sh.post,c=corner(),n=inCut();if(c===false)return;if(!c){p.fc=null;return}
+ const m=p.fc===undefined?isR()?n:refCut():p.fc;p.fc=n;if(m==null||m===n)return;held=m;const r=solve();held=null;const N=moved(r,m,n);delete N.c;swap(N)}
 [...$('#dpo').querySelectorAll('button:nth-child(n+3)')].forEach((e,i)=>e.onclick=()=>{const c=corner();if(!c)return;const x=(isH()||c.a>c.b)===(i===0)?'0':'1';allMid(x);S.sh.post.r=x.repeat(4);midBuild();shapeShow()});
-function shapeBuild(){const kind=kd(),k=SH[kind],P=pic(),hh=P.H||346,box=$('#sd');
+function shapeBuild(){frame();const kind=kd(),k=SH[kind],P=pic(),hh=P.H||346,box=$('#sd');
  pad(false);
  cornerBuild(kind==='rect');
  box.innerHTML=`<svg width="340" height="${hh}" viewBox="0 0 340 ${hh}" aria-hidden="true" fill="none" stroke="#14181f" stroke-linejoin="round"></svg><div id="s1"></div>`;
